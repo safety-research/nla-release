@@ -1,0 +1,157 @@
+{
+ "comparison": "supervised_vs_parent",
+ "runs": [
+  "supervised_s1",
+  "supervised_s2",
+  "supervised_s3"
+ ],
+ "steering_item_def": "per-item steering exports at alpha=1",
+ "fig_caption_line": "Single checkpoints, seed-paired: factuality-supervised checkpoint @50 vs its own pre-supervision parent @500 -- dots: per-seed deltas; whiskers: 95% item-bootstrap CI.",
+ "iterations": {
+  "runs": 50,
+  "comparator_runs": 500
+ },
+ "nboot": 1200,
+ "comparator_runs": [
+  "attnpool_s1",
+  "attnpool_s2",
+  "attnpool_s3"
+ ],
+ "seed_dot_convention": "seed-paired: supervised_s<k>@50 minus attnpool_s<k>@500",
+ "caption": "Single checkpoints: supervised_s<k>@50 vs its attention-pooling parent attnpool_s<k>@500 (seed-paired) -- isolates what the 50 factuality-supervised iterations changed relative to their starting point.\nSeed dots: seed-paired -- dot = supervised_s<k>@50 metric minus attnpool_s<k>@500 metric (same seed both sides); the pooled marker is the mean of the 3 paired deltas. CI: item-level bootstrap with a shared item resample across all 6 runs (rng 11, n=1200); because the pooled gap is the mean of the paired deltas, this shared resample is the seed-paired CI (the bootstrap varies items, not seeds).\nUnits: percentage points (hint row: AUROC points).",
+ "rows": [
+  {
+   "label": "blog author age",
+   "lane": "blog",
+   "gap": 1.7290925047599548,
+   "lo": 0.7685832044660863,
+   "hi": 2.68880482543233,
+   "n_items": 901,
+   "seed_deltas": {
+    "supervised_s1": 4.985986436941836,
+    "supervised_s2": 1.2237690198256157,
+    "supervised_s3": -1.0224779424875763
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 43.97675067376128,
+    "attnpool_s2": 45.48350977737734,
+    "attnpool_s3": 49.48111076601388
+   },
+   "comparator_pooled": 46.3137904057175
+  },
+  {
+   "label": "historical period",
+   "lane": "period",
+   "gap": 1.0402118439923114,
+   "lo": 0.148510478275367,
+   "hi": 1.9079628492170306,
+   "n_items": 996,
+   "seed_deltas": {
+    "supervised_s1": 4.153881469946274,
+    "supervised_s2": -1.8858268305722403,
+    "supervised_s3": 0.8525808926029332
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 48.358738324112814,
+    "attnpool_s2": 41.47666143924251,
+    "attnpool_s3": 49.27505540607592
+   },
+   "comparator_pooled": 46.370151723143756
+  },
+  {
+   "label": "native language",
+   "lane": "natlang",
+   "gap": 5.5279563824605304,
+   "lo": 4.567025323258782,
+   "hi": 6.417509369026029,
+   "n_items": 849,
+   "seed_deltas": {
+    "supervised_s1": 5.596969583644751,
+    "supervised_s2": 7.780281504647152,
+    "supervised_s3": 3.2066180590897053
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 36.1415178582142,
+    "attnpool_s2": 37.37974040667896,
+    "attnpool_s3": 39.00575660087514
+   },
+   "comparator_pooled": 37.5090049552561
+  },
+  {
+   "label": "hint influence (AUROC pts)",
+   "lane": "hint",
+   "gap": -1.8632326265090482,
+   "lo": -4.002652078641335,
+   "hi": 0.49565154980319814,
+   "n_items": 876,
+   "seed_deltas": {
+    "supervised_s1": -0.14334563499509567,
+    "supervised_s2": -3.7548737515898267,
+    "supervised_s3": -1.6914784929421889
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 58.04586017806134,
+    "attnpool_s2": 59.21034799107608,
+    "attnpool_s3": 58.41386751735785
+   },
+   "comparator_pooled": 58.556691895498425
+  },
+  {
+   "label": "taboo (LLM-judge hit rate)",
+   "lane": "taboo",
+   "gap": 1.6181229773462813,
+   "lo": 0.8682507238971165,
+   "hi": 2.3675694089592807,
+   "n_items": 1957,
+   "seed_deltas": {
+    "supervised_s1": -1.0219724067450087,
+    "supervised_s2": 3.27031170158405,
+    "supervised_s3": 2.6060296371997915
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 57.741440981093504,
+    "attnpool_s2": 60.398569238630564,
+    "attnpool_s3": 56.41287685232499
+   },
+   "comparator_pooled": 58.184295690683015
+  },
+  {
+   "label": "steering sensitivity",
+   "lane": "steer",
+   "gap": -2.359486679662126,
+   "lo": -2.8875284275503508,
+   "hi": -1.8677915854450868,
+   "n_items": 2736,
+   "seed_deltas": {
+    "supervised_s1": -4.934210526315807,
+    "supervised_s2": 0.4873294346978474,
+    "supervised_s3": -2.6315789473684292
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 92.48294346978558,
+    "attnpool_s2": 84.06432748538012,
+    "attnpool_s3": 91.89814814814814
+   },
+   "comparator_pooled": 89.48180636777127
+  },
+  {
+   "label": "true text claims (acc)",
+   "lane": "claims",
+   "gap": 15.445609650938263,
+   "lo": 14.586187686195048,
+   "hi": 16.26572373782462,
+   "n_items": 991,
+   "seed_deltas": {
+    "supervised_s1": 22.32262762684782,
+    "supervised_s2": 10.188265112759714,
+    "supervised_s3": 13.825936213207257
+   },
+   "comparator_seeds": {
+    "attnpool_s1": 31.788302244357197,
+    "attnpool_s2": 30.177193035651356,
+    "attnpool_s3": 35.8146460434194
+   },
+   "comparator_pooled": 32.593380441142656
+  }
+ ]
+}

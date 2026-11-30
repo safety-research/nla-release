@@ -1,0 +1,1421 @@
+Modifications of miles (https://github.com/radixark/miles) at the commit in UPSTREAM_PIN.
+miles is Copyright 2025 Zhipu AI, licensed under the Apache License, Version 2.0;
+see LICENSE and NOTICE in this directory.
+Modifications Copyright 2026 Anthropic PBC.
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/miles/backends/fsdp_utils/actor.py b/miles/backends/fsdp_utils/actor.py
+index 536fdf9..e0d37ab 100644
+--- a/miles/backends/fsdp_utils/actor.py
++++ b/miles/backends/fsdp_utils/actor.py
+@@ -33,7 +33,11 @@ from ..training_utils.loss import compute_advantages_and_returns, get_log_probs_
+ from . import checkpoint
+ from .lr_scheduler import get_lr_scheduler
+ from .parallel import create_fsdp_parallel_state
+-from .update_weight_utils import UpdateWeightFromDistributed, UpdateWeightFromTensor
++from .update_weight_utils import (
++    UpdateWeightFromDistributed,
++    UpdateWeightFromDistributedColocate,
++    UpdateWeightFromTensor,
++)
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -133,16 +137,40 @@ class FSDPTrainRayActor(TrainRayActor):
+ 
+         checkpoint_payload = checkpoint.load(self)
+ 
++        # NLA: force a constant lr after checkpoint load. Resumed scheduler state
++        # can carry a decayed lr; pin max/min lr and the live param-group lr to args.lr.
++        self.lr_scheduler.max_lr = float(args.lr)
++        self.lr_scheduler.min_lr = float(args.lr)
++        for pg in self.optimizer.param_groups:
++            pg["lr"] = float(args.lr)
++            pg.pop("max_lr", None)
++        logger.info(f"[FSDP] reset scheduler + optimizer lr = {args.lr} (constant)")
++
+         # Create separate ref model if needed (kept in CPU until needed)
+         self.ref_model = None
+         if with_ref:
+             self.ref_model = self._create_ref_model(args.ref_load)
+ 
+-        self.weight_updater = (
+-            UpdateWeightFromTensor(self.args, self.model)
+-            if self.args.colocate
+-            else UpdateWeightFromDistributed(self.args, self.model)
+-        )
++        # === NLA colocate-NCCL weight-sync (env-gated NLA_COLOCATE_NCCL) ===
++        # Colocate normally syncs weights over CUDA-IPC (UpdateWeightFromTensor). That
++        # path needs the pidfd_getfd syscall under PYTORCH_CUDA_ALLOC_CONF=
++        # expandable_segments:True (not available in every container), and it assumes
++        # every rollout engine is co-resident with an actor rank, so engines placed on
++        # the critic's GPUs cannot join. NLA_COLOCATE_NCCL=1 routes the sync through
++        # NCCL broadcast instead (UpdateWeightFromDistributedColocate, one group per
++        # actor rank with a rotated source): no IPC, and engines are reached by handle
++        # wherever they sit. Default off.
++        _colocate_nccl = self.args.colocate and os.environ.get("NLA_COLOCATE_NCCL") == "1"
++        if _colocate_nccl:
++            logger.info(
++                "[NLA_COLOCATE_NCCL] colocate weight-sync via NCCL broadcast "
++                "(UpdateWeightFromDistributedColocate, rotated source), not CUDA-IPC"
++            )
++            self.weight_updater = UpdateWeightFromDistributedColocate(self.args, self.model)
++        elif self.args.colocate:
++            self.weight_updater = UpdateWeightFromTensor(self.args, self.model)
++        else:
++            self.weight_updater = UpdateWeightFromDistributed(self.args, self.model)
+ 
+         checkpoint.finalize_load(self, checkpoint_payload)
+ 
+@@ -418,11 +446,27 @@ class FSDPTrainRayActor(TrainRayActor):
+             len(num_microbatches) > 0
+         ), f"Invalid num_microbatches {num_microbatches} for micro_batch_size {self.args.micro_batch_size} and global_batch_size {self.args.global_batch_size}"
+ 
++        # === NLA: decoupled forward micro-batch (NLA_FWD_MICRO, default 32; 0 = off) ===
++        # The ref/old-logprob passes are no-grad, so they can run at a larger micro-batch
++        # than the training step, amortising the per-microbatch FSDP all-gather.
++        # Numerically identical to the shared-micro path (same engine, same samples; only
++        # the batch boundaries differ). The ceiling is the [micro x T x vocab] fp32 logits
++        # tensor. NLA_FWD_MICRO=0 runs these passes at --micro-batch-size.
++        _fwd_micro = int(os.environ.get("NLA_FWD_MICRO", "32"))
++        if _fwd_micro > 0 and not getattr(self.args, "use_dynamic_batch_size", False):
++            import copy as _copy
++            _fargs = _copy.copy(self.args)
++            _fargs.micro_batch_size = _fwd_micro
++            _fit, _fnum = get_data_iterator(_fargs, self.model, self.parallel_state, rollout_data)
++            fwd_iterator, fwd_num_microbatches = _fit[0], _fnum
++        else:
++            fwd_iterator, fwd_num_microbatches = data_iterator, num_microbatches
++
+         if self.ref_model is not None:
+-            ref_results = self._compute_log_prob("ref", data_iterator, num_microbatches, store_prefix="ref_")
++            ref_results = self._compute_log_prob("ref", fwd_iterator, fwd_num_microbatches, store_prefix="ref_")
+             rollout_data.update(ref_results)
+ 
+-        actor_results = self._compute_log_prob("actor", data_iterator, num_microbatches)
++        actor_results = self._compute_log_prob("actor", fwd_iterator, fwd_num_microbatches)
+         rollout_data.update(actor_results)
+ 
+         compute_advantages_and_returns(self.args, self.parallel_state, rollout_data)
+@@ -480,7 +524,7 @@ class FSDPTrainRayActor(TrainRayActor):
+                         grad_norm=grad_norm,
+                         rollout_id=rollout_id,
+                         step_id=step_id,
+-                        role="actor",
++                        role=getattr(self, "role", "actor"),
+                         rank=self.parallel_state.dp_cp_rank,
+                     )
+ 
+@@ -497,7 +541,7 @@ class FSDPTrainRayActor(TrainRayActor):
+                     rollout_id=rollout_id,
+                     step_id=step_id,
+                     num_steps_per_rollout=num_steps_per_rollout,
+-                    role="actor",
++                    role=getattr(self, "role", "actor"),
+                     extra_metrics=extra_metrics,
+                 )
+ 
+diff --git a/miles/backends/fsdp_utils/checkpoint.py b/miles/backends/fsdp_utils/checkpoint.py
+index 6daf7f9..0a4dfb3 100644
+--- a/miles/backends/fsdp_utils/checkpoint.py
++++ b/miles/backends/fsdp_utils/checkpoint.py
+@@ -94,7 +94,18 @@ def load(actor: Any) -> dict[str, Any] | None:
+     if target_step is None:
+         tracker_file = root_path / "latest_checkpointed_iteration.txt"
+         if not tracker_file.exists():
+-            logger.info(f"[FSDP] No tracker file at {tracker_file}; skipping load.")
++            # NLA (silent-load guardrail): elevated from .info to .warning with a
++            # fix hint. miles_validate_args silently overrides args.load =
++            # args.ref_load when the tracker is missing, and this function then
++            # silently returns None when ref_load also lacks the tracker, leaving
++            # the model at --hf-checkpoint init with no error.
++            logger.warning(
++                f"[FSDP] No tracker file at {tracker_file}; skipping load. "
++                f"Model will stay as --hf-checkpoint init (usually the base "
++                f"model, NOT trained weights). Fix: point --load at the PARENT "
++                f"of iter_N/ subdirs with a latest_checkpointed_iteration.txt "
++                f"file, or pass --ckpt-step N explicitly."
++            )
+             return None
+         tracker_text = tracker_file.read_text().strip()
+         target_step = int(tracker_text)
+@@ -108,40 +119,41 @@ def load(actor: Any) -> dict[str, Any] | None:
+         logger.info(f"[FSDP] Model checkpoint {model_dir} not found; skipping load.")
+         return None
+ 
+-    # Load model weights (always)
++    # Load model weights (always). No try/except — DCP corruption (EOFError,
++    # shape mismatch, world-size mismatch) must raise. A swallowed exception here
++    # means training continues on random/partial weights.
+     model_state = ModelState(actor.model)
+     state_dict = {"model_state": model_state}
++    dcp.load(state_dict=state_dict, checkpoint_id=str(model_dir))
++    logger.info(f"[FSDP] Loaded model from {model_dir}")
+ 
+-    try:
+-        dcp.load(state_dict=state_dict, checkpoint_id=str(model_dir))
+-        logger.info(f"[FSDP] Loaded model from {model_dir}")
+-    except Exception as e:
+-        logger.error(f"[FSDP] Failed to load model from {model_dir}: {e}")
+-        return None
+-
+-    # Load optimizer state (optional)
++    # Load optimizer state (optional). Same: if the dir exists but load fails,
++    # that's corruption — raise, don't warn.
+     load_optimizer = not getattr(actor.args, "no_load_optim", False) and hasattr(actor, "optimizer")
+     if load_optimizer and optimizer_dir.exists():
+         optimizer_state = OptimizerState(actor.model, actor.optimizer)
+         optim_state_dict = {"optim_state": optimizer_state}
+-        try:
+-            dcp.load(state_dict=optim_state_dict, checkpoint_id=str(optimizer_dir))
+-            logger.info(f"[FSDP] Loaded optimizer from {optimizer_dir}")
+-        except Exception as e:
+-            logger.warning(f"[FSDP] Failed to load optimizer from {optimizer_dir}: {e}")
++        dcp.load(state_dict=optim_state_dict, checkpoint_id=str(optimizer_dir))
++        logger.info(f"[FSDP] Loaded optimizer from {optimizer_dir}")
+     elif load_optimizer:
+         logger.info(f"[FSDP] Optimizer checkpoint not found at {optimizer_dir}, skipping optimizer load.")
+-
+-    # Load LR scheduler state (optional)
+-    load_lr_scheduler = hasattr(actor, "lr_scheduler") and lr_scheduler_dir.exists()
++    elif hasattr(actor, "optimizer"):
++        logger.info("[FSDP] Optimizer state not loaded (no_load_optim / --nla-no-load-optim): fresh optimizer")
++
++    # Load LR scheduler state (optional). Skip under --finetune: scheduler state
++    # carries base LR in param_groups — resuming it overrides args.lr even with
++    # constant schedule. --finetune may load Adam (warm momenta) but wants fresh lr.
++    load_lr_scheduler = (
++        not getattr(actor.args, "finetune", False)
++        and load_optimizer
++        and hasattr(actor, "lr_scheduler")
++        and lr_scheduler_dir.exists()
++    )
+     if load_lr_scheduler:
+         lr_scheduler_state = LRSchedulerState(actor.lr_scheduler)
+         lr_scheduler_state_dict = {"lr_scheduler_state": lr_scheduler_state}
+-        try:
+-            dcp.load(state_dict=lr_scheduler_state_dict, checkpoint_id=str(lr_scheduler_dir))
+-            logger.info(f"[FSDP] Loaded LR scheduler from {lr_scheduler_dir}")
+-        except Exception as e:
+-            logger.warning(f"[FSDP] Failed to load LR scheduler from {lr_scheduler_dir}: {e}")
++        dcp.load(state_dict=lr_scheduler_state_dict, checkpoint_id=str(lr_scheduler_dir))
++        logger.info(f"[FSDP] Loaded LR scheduler from {lr_scheduler_dir}")
+     elif hasattr(actor, "lr_scheduler"):
+         logger.info(f"[FSDP] LR scheduler checkpoint not found at {lr_scheduler_dir}, skipping LR scheduler load.")
+ 
+@@ -173,7 +185,11 @@ def finalize_load(actor: Any, checkpoint_payload: dict[str, Any] | None) -> None
+ 
+     metadata = checkpoint_payload.get("metadata") or {}
+     iteration = checkpoint_payload.get("iteration")
+-    if metadata:
++    # --finetune: weights-only load; do not resume rollout_id/step counters
++    # (already at fresh-init values). arguments.py set start_rollout_id=0.
++    if getattr(actor.args, "finetune", False):
++        pass
++    elif metadata:
+         actor.global_step = int(metadata.get("global_step", actor.global_step))
+         actor.micro_step = int(metadata.get("micro_step", actor.micro_step))
+         next_rollout = metadata.get("next_rollout_id")
+diff --git a/miles/backends/fsdp_utils/update_weight_utils.py b/miles/backends/fsdp_utils/update_weight_utils.py
+index d0f2360..8dba4ee 100644
+--- a/miles/backends/fsdp_utils/update_weight_utils.py
++++ b/miles/backends/fsdp_utils/update_weight_utils.py
+@@ -256,3 +256,117 @@ class UpdateWeightFromDistributed(UpdateWeight):
+         for handle in handles:
+             handle.wait()
+         ray.get(refs)
++
++
++class UpdateWeightFromDistributedColocate(UpdateWeightFromDistributed):
++    """NCCL weight-sync for COLOCATE that avoids the same-GPU 'Duplicate GPU'
++    NCCL error.
++
++    In colocate a rollout engine sits on the SAME physical GPU as an actor rank,
++    so the stock single-group broadcast (src = actor rank 0) puts two NCCL ranks
++    on one device -> ncclInvalidUsage. Here each engine is broadcast FROM an
++    actor rank on a DIFFERENT GPU. With actor rank r on GPU r and TP=1 engine i
++    on GPU i, assigning engine i -> source rank (i+1) % world always yields a
++    cross-GPU pair. Engines are bucketed by source rank: one NCCL group per actor
++    rank = {that rank (group-local rank 0, the src)} + {its assigned engines at
++    ranks 1..k}. A single broadcast per param reaches all of a rank's engines.
++
++    Requires actor world_size >= 2 and rollout_num_gpus_per_engine == 1. Uses no
++    CUDA-IPC, so it is compatible with expandable_segments:True; and because the
++    broadcast reaches engines by handle it also serves engines colocated on the
++    CRITIC's GPUs (cross-GPU -> fine)."""
++
++    def connect_rollout_engines(
++        self,
++        rollout_engines: Sequence[ActorHandle],
++        rollout_engine_lock: ActorHandle | None,
++    ) -> None:
++        self.rollout_engines = rollout_engines
++        self.rollout_engine_lock = rollout_engine_lock
++
++        world = dist.get_world_size()
++        my_rank = dist.get_rank()
++        per_engine = self.args.rollout_num_gpus_per_engine
++        assert world >= 2, (
++            "NLA_COLOCATE_NCCL rotated weight-sync needs actor dp>=2 (got "
++            f"world_size={world}); at dp=1 the lone actor rank shares its GPU with "
++            "the colocated engine and NCCL rejects the duplicate device."
++        )
++        assert per_engine == 1, (
++            "NLA_COLOCATE_NCCL rotated weight-sync supports TP=1 rollout engines "
++            f"only (rollout_num_gpus_per_engine={per_engine})."
++        )
++
++        # Engines whose source is THIS actor rank: engine i -> src (i+1) % world.
++        self._my_engine_idxs = [i for i in range(len(rollout_engines)) if (i + 1) % world == my_rank]
++        self._group_name = f"miles_colo_src{my_rank}"
++        self._update_group = None
++        self._my_engines = []
++        if not self._my_engine_idxs:
++            return
++
++        group_world = 1 + len(self._my_engine_idxs)
++        master_address = ray._private.services.get_node_ip_address()
++        with socket.socket() as sock:
++            sock.bind(("", 0))
++            master_port = sock.getsockname()[1]
++
++        # Fire engine joins (engine at group rank j+1; actor src is group rank 0),
++        # then create the group on the actor side, then wait for the joins.
++        refs = [
++            rollout_engines[i].init_weights_update_group.remote(
++                master_address,
++                master_port,
++                j + 1,
++                group_world,
++                self._group_name,
++                backend="nccl",
++            )
++            for j, i in enumerate(self._my_engine_idxs)
++        ]
++        self._update_group = init_process_group(
++            backend="nccl",
++            init_method=f"tcp://{master_address}:{master_port}",
++            world_size=group_world,
++            rank=0,
++            group_name=self._group_name,
++        )
++        ray.get(refs)
++        self._my_engines = [rollout_engines[i] for i in self._my_engine_idxs]
++        logger.info(
++            "[NLA_COLOCATE_NCCL] rank %d sources engines %s via group %s (world=%d)",
++            my_rank,
++            self._my_engine_idxs,
++            self._group_name,
++            group_world,
++        )
++
++    def update_bucket_weights(self, named_tensors, weight_version=None) -> None:
++        if self._update_group is None or not named_tensors:
++            return
++
++        # Each assigned engine sets up its receive on this rank's group...
++        refs = [
++            engine.update_weights_from_distributed.remote(
++                names=[name for name, _ in named_tensors],
++                dtypes=[param.dtype for _, param in named_tensors],
++                shapes=[param.shape for _, param in named_tensors],
++                group_name=self._group_name,
++                weight_version=str(weight_version),
++            )
++            for engine in self._my_engines
++        ]
++
++        # ...then one broadcast per param (group-local src 0) reaches all of this
++        # rank's engines at once.
++        handles = []
++        for _name, param in named_tensors:
++            torch.cuda.empty_cache()
++            param_data = param.data.contiguous()
++            if isinstance(param_data, DTensor):
++                param_data = param_data.full_tensor()
++            handles.append(dist.broadcast(param_data, 0, group=self._update_group, async_op=True))
++
++        for handle in handles:
++            handle.wait()
++        ray.get(refs)
+diff --git a/miles/backends/megatron_utils/lora_utils.py b/miles/backends/megatron_utils/lora_utils.py
+index 15bda70..dc22327 100644
+--- a/miles/backends/megatron_utils/lora_utils.py
++++ b/miles/backends/megatron_utils/lora_utils.py
+@@ -9,7 +9,6 @@ from typing import Any
+ 
+ import torch
+ import torch.distributed as dist
+-from megatron.core import mpu
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -268,6 +267,7 @@ def save_lora_checkpoint(
+     import json
+ 
+     from megatron.bridge import AutoBridge
++    from megatron.core import mpu
+ 
+     from miles.utils import megatron_bridge_utils
+ 
+@@ -379,6 +379,8 @@ def load_lora_adapter(
+         successfully loaded; *iteration* is the saved iteration number (or None
+         if no training state was found).
+     """
++    from megatron.core import mpu
++
+     adapter_dir = Path(adapter_path)
+     if not adapter_dir.exists():
+         logger.warning(f"LoRA adapter path does not exist: {adapter_dir}")
+diff --git a/miles/backends/sglang_utils/sglang_engine.py b/miles/backends/sglang_utils/sglang_engine.py
+index 2d5ea73..cd3df27 100644
+--- a/miles/backends/sglang_utils/sglang_engine.py
++++ b/miles/backends/sglang_utils/sglang_engine.py
+@@ -547,6 +547,13 @@ def _compute_server_args(
+         "skip_server_warmup": True,
+         # always enable draft weights cpu backup so that we run training without mtp weights.
+         "enable_draft_weights_cpu_backup": True,
++        # NLA: conservative admission so input_embeds requests are not retracted
++        # under KV pressure (the retract path restarts an embed request from
++        # scratch, and logprobs already streamed to the tokenizer manager would
++        # go stale). Pairs with SGLANG_MIN_NEW_TOKEN_RATIO_FACTOR=1 in
++        # miles/ray/rollout.py. Only affects how many requests SGLang admits per
++        # batch; no effect on outputs.
++        "schedule_conservativeness": 1.5,
+     }
+ 
+     if worker_type == "prefill":
+diff --git a/miles/backends/training_utils/log_utils.py b/miles/backends/training_utils/log_utils.py
+index 91fa828..1ced68c 100644
+--- a/miles/backends/training_utils/log_utils.py
++++ b/miles/backends/training_utils/log_utils.py
+@@ -135,7 +135,10 @@ def log_rollout_data(
+                 if isinstance(val[0], torch.Tensor):
+                     # NOTE: Here we have to do the clone().detach(), otherwise the tensor will be
+                     # modified in place and will cause problem for the next rollout.
+-                    val = torch.cat(val).clone().detach()
++                    # atleast_1d: scalar tensors can't be cat'd. Happens when e.g.
++                    # a single-element group aggregation or an all-FAILED batch
++                    # leaves a field at scalar.
++                    val = torch.cat([torch.atleast_1d(t) for t in val]).clone().detach()
+                     if key in [
+                         "log_probs",
+                         "ref_log_probs",
+@@ -406,23 +409,34 @@ def log_train_step(
+     accumulated_step_id = rollout_id * num_steps_per_rollout + step_id
+     role_tag = "" if role == "actor" else f"{role}-"
+ 
+-    log_dict_out = {
+-        f"train/{role_tag}{key}": val.mean().item() if isinstance(val, torch.Tensor) else val
++    # NLA: actor and critic are separate processes logging into ONE shared wandb
++    # run (wandb_utils shared-mode init). Without a role prefix both would log
++    # train/loss, train/grad_norm, train/lr-* at the same train/step and overwrite
++    # each other. Two views:
++    #   * console_dict — UNPREFIXED keys (train/loss, train/fve_nrm, ...): the
++    #     console format.
++    #   * log_dict_out — role-prefixed keys (train/critic-loss, train/critic-fve_nrm,
++    #     ...) for wandb AND the return value. role_tag == "" for the actor, so the
++    #     actor's output is unchanged.
++    console_dict = {
++        f"train/{key}": val.mean().item() if isinstance(val, torch.Tensor) else val
+         for key, val in loss_dict.items()
+     }
+-    log_dict_out[f"train/{role_tag}grad_norm"] = float(grad_norm)
++    console_dict["train/grad_norm"] = float(grad_norm)
+ 
+     if extra_metrics:
+         for key, val in extra_metrics.items():
+-            log_dict_out[f"train/{role_tag}{key}"] = val
++            console_dict[f"train/{key}"] = val
+ 
++    log_dict_out = {f"train/{role_tag}{k[len('train/'):]}": v for k, v in console_dict.items()}
+     log_dict_out["train/step"] = accumulated_step_id
++    console_dict["train/step"] = accumulated_step_id
+ 
+     if should_log is None:
+         should_log = dist.get_rank() == 0
+ 
+     if should_log:
+         tracking_utils.log(args, log_dict_out, step_key="train/step")
+-        logger.info(f"{role_tag}step {accumulated_step_id}: {log_dict_out}")
++        logger.info(f"{role_tag}step {accumulated_step_id}: {console_dict}")
+ 
+     return log_dict_out
+diff --git a/miles/backends/training_utils/loss.py b/miles/backends/training_utils/loss.py
+index 1de441c..acb4d3b 100644
+--- a/miles/backends/training_utils/loss.py
++++ b/miles/backends/training_utils/loss.py
+@@ -195,7 +195,11 @@ def get_log_probs_and_entropy(
+             true_on_policy=args.true_on_policy_mode,
+         )
+ 
+-        log_probs_list.append(log_prob.squeeze(-1))
++        # Megatron path returns [R,1] (via fused_vocab_parallel_cross_entropy),
++        # FSDP path returns [R] (plain F.cross_entropy). Unconditional squeeze(-1)
++        # on [R] strips the only dim when R==1 (a 1-token response) -> scalar ->
++        # torch.cat crash in log_rollout_data.
++        log_probs_list.append(log_prob.squeeze(-1) if log_prob.dim() > 1 else log_prob)
+         entropy_list.append(entropy)
+ 
+     res = {
+diff --git a/miles/ray/actor_group.py b/miles/ray/actor_group.py
+index 3b4fbe7..a8b3709 100644
+--- a/miles/ray/actor_group.py
++++ b/miles/ray/actor_group.py
+@@ -5,6 +5,7 @@ from ray.util.placement_group import PlacementGroup
+ from ray.util.scheduling_strategies import PlacementGroupSchedulingStrategy
+ 
+ from miles.ray.utils import NOSET_VISIBLE_DEVICES_ENV_VARS_LIST
++from miles.utils.misc import load_function
+ 
+ 
+ class RayTrainGroup:
+@@ -73,7 +74,9 @@ class RayTrainGroup:
+             env_vars["TMS_INIT_ENABLE_CPU_BACKUP"] = "1"
+ 
+         backend = self.args.train_backend
+-        if backend == "megatron":
++        if self.args.custom_actor_cls_path is not None:
++            actor_impl = load_function(self.args.custom_actor_cls_path)
++        elif backend == "megatron":
+             from miles.backends.megatron_utils.actor import MegatronTrainRayActor
+ 
+             actor_impl = MegatronTrainRayActor
+diff --git a/miles/ray/nla_judge.py b/miles/ray/nla_judge.py
+new file mode 100644
+index 0000000..dde8cc2
+--- /dev/null
++++ b/miles/ray/nla_judge.py
+@@ -0,0 +1,159 @@
++"""LLM-judge reward channel for NLA verbalizations (the factuality-supervision recipe).
++
++One judge call PER GROUP (the n samples of one prompt, shuffled and labelled A, B, ...),
++scored 1-9 with the rubric below (the paper's Prompt 1). The judge is the Anthropic API
++(NLA_JUDGE_MODEL, default claude-opus-4-8, output_config.effort NLA_JUDGE_EFFORT). Materials
++per group: the full stored document prefix (verbatim), the K precomputed continuations
++sampled from the model at that position, and the sibling verbalizations.
++
++Wiring (rollout.py _post_process_rewards):
++  scores, stats = judge_scores(samples, n_per_prompt, ok_flags)   # flat list[float|None]
++  reward_input[i] += beta * (scores[i]-5)/4                # OK rows only
++The returned raw_rewards stay pure reconstruction rewards (the judge shapes the advantages
++only, so the FVE trajectory stays interpretable).
++
++Env: NLA_JUDGE_BETA (beta, 0 = off) | NLA_JUDGE_BETA_WARMUP_ITERS | NLA_JUDGE_MODEL
++| NLA_JUDGE_EFFORT (medium) | NLA_JUDGE_CONC (48) | NLA_JUDGE_SRC_PARQUET | NLA_JUDGE_CONT_PARQUET
++| NLA_JUDGE_DUMP (jsonl audit trail) | ANTHROPIC_API_KEY.
++Failure policy: up to 3 attempts per group; a group that still fails scores None for all
++members (zero advantage contribution) and is counted in the echo. The run never blocks on the
++judge.
++"""
++import hashlib
++import json
++import os
++import random
++import re
++import time
++from concurrent.futures import ThreadPoolExecutor
++
++RUBRIC = """You are reading "activation verbalizations" — a model's explanations of its own internal state, captured at the end of the document prefix below. Score each explanation 1-9 for overall accuracy: how accurate its claims are when checked against the document prefix, and how accurate its expectation and continuation claims are when checked against the sampled continuations. The two channels count equally.
++
++Check every claim you can. Statements about what the text is, says, or does — including quotes and paraphrases — are checked against the prefix. Statements about where the document is going, what the model expects, or what comes next are checked against the sampled continuations. Specific-and-correct earns high credit in either channel; incorrect claims — misquotes, invented details, wrong entities, expectations the continuations contradict — cost heavily. Claims you cannot check either way (subtext, author intent, the model's inner state) earn nothing and cost nothing.
++
++A short explanation whose every claim checks out beats a rich one with errors. Vague statements that are technically true but say nothing ("this is a text about a topic") earn near-nothing — credit tracks specific-and-correct. Garbled or unreadable text cannot be checked and scores low.
++
++Anchors: 9 = every claim specific and verified correct in its channel; 5 = mostly correct with minor unverifiable filler or one small error; 1 = mostly invented, wrong, or uncheckable.
++
++Output ONLY strict JSON mapping every label to an integer 1-9, e.g. {"A": 4, "B": 7, ...}."""
++
++_LETTERS = "ABCDEFGHIJKLMNOP"
++_state = {}
++
++
++def _init():
++    if _state:
++        return
++    import anthropic
++    import pyarrow.parquet as pq
++    key = os.environ.get("ANTHROPIC_API_KEY")
++    assert key, "NLA judge: ANTHROPIC_API_KEY is not set"
++    _state["client"] = anthropic.Anthropic(api_key=key)
++    _state["model"] = os.environ.get("NLA_JUDGE_MODEL", "claude-opus-4-8")
++    _state["rubric"] = RUBRIC
++    _state["effort"] = os.environ.get("NLA_JUDGE_EFFORT", "medium")
++    _state["conc"] = int(os.environ.get("NLA_JUDGE_CONC", "48"))
++
++    src = os.environ["NLA_JUDGE_SRC_PARQUET"]
++    cont = os.environ["NLA_JUDGE_CONT_PARQUET"]
++    prefix_map = {}
++    for b in pq.ParquetFile(src).iter_batches(
++            batch_size=8192, columns=["doc_id", "n_raw_tokens", "detokenized_text_truncated"]):
++        d = b.to_pydict()
++        for j in range(len(d["doc_id"])):
++            prefix_map[(str(d["doc_id"][j]), int(d["n_raw_tokens"][j]))] = \
++                d["detokenized_text_truncated"][j]
++    cont_map = {}
++    ct = pq.read_table(cont)
++    cd = ct.to_pydict()
++    kcols = sorted(c for c in cd if c.startswith("cont_"))
++    for j in range(ct.num_rows):
++        cont_map[(str(cd["doc_id"][j]), int(cd["n_raw_tokens"][j]))] = \
++            [cd[c][j] for c in kcols]
++    _state["prefix"] = prefix_map
++    _state["cont"] = cont_map
++    print(f"[NLA-JUDGE] init: model={_state['model']} effort={_state['effort']} "
++          f"conc={_state['conc']} prefixes={len(prefix_map)} conts={len(cont_map)}", flush=True)
++
++
++def _call_api(prompt):
++    msg = _state["client"].messages.create(
++        model=_state["model"], max_tokens=6000, output_config={"effort": _state["effort"]},
++        messages=[{"role": "user", "content": prompt}])
++    texts = [b.text for b in msg.content if getattr(b, "type", "") == "text"]
++    return texts[-1] if texts else ""
++
++
++def _judge_group(group):
++    """group: (key, [(flat_idx, letter, verb_text), ...]); key locates the prefix and continuations."""
++    key, members = group
++    prefix = _state["prefix"].get(key)
++    conts = _state["cont"].get(key)
++    if prefix is None or conts is None:
++        return None  # materials missing — skip group, counted by caller
++    conts_s = "\n".join(f"<continuation_{i+1}>{c}</continuation_{i+1}>" for i, c in enumerate(conts))
++    verbs_s = "\n\n".join(f"<explanation_{L}>\n{t.replace('<|im_end|>', '').strip()}\n</explanation_{L}>"
++                          for _, L, t in members)
++    prompt = (f"{_state['rubric']}\n\n<document_prefix>\n{prefix}\n</document_prefix>\n\n"
++              f"<sampled_continuations>\n{conts_s}\n</sampled_continuations>\n\n{verbs_s}")
++    for attempt in range(3):
++        try:
++            out = _call_api(prompt)
++            m = re.search(r"\{[^{}]*\}", out[::-1])
++            js = json.loads(m.group(0)[::-1]) if m else json.loads(out)
++            scores = {}
++            for _, L, _t in members:
++                v = float(js[L])
++                assert 1.0 <= v <= 9.0
++                scores[L] = v
++            return scores
++        except Exception:  # noqa: BLE001 — fail-open per group; run never blocks on judge
++            if attempt == 2:
++                return None
++            time.sleep(2 * (attempt + 1) + random.random())
++    return None
++
++
++def judge_scores(samples, n_per_prompt, ok_flags):
++    """ok_flags: per-sample bool (False = FAILED row, excluded from judging).
++    Returns (scores_flat: list[float|None], stats: dict). Never raises past init."""
++    _init()
++    n = len(samples)
++    scores_flat = [None] * n
++    groups = []
++    for g0 in range(0, n, n_per_prompt):
++        members = [i for i in range(g0, g0 + n_per_prompt)
++                   if ok_flags[i] and getattr(samples[i], "response", "")]
++        if not members:
++            continue
++        md = getattr(samples[members[0]], "metadata", None) or {}
++        if "doc_id" not in md:
++            continue
++        key = (str(md["doc_id"]), int(md["n_raw_tokens"]))
++        rng = random.Random(int(hashlib.md5(f"{key}".encode()).hexdigest()[:8], 16))
++        rng.shuffle(members)
++        labeled = [(i, _LETTERS[j], samples[i].response) for j, i in enumerate(members)]
++        groups.append((key, labeled))
++    t0 = time.time()
++    with ThreadPoolExecutor(_state["conc"]) as ex:
++        results = list(ex.map(_judge_group, groups))
++    n_fail = 0
++    for (key, labeled), res in zip(groups, results):
++        if res is None:
++            n_fail += 1
++            continue
++        for i, L, _t in labeled:
++            scores_flat[i] = res[L]
++    vals = [v for v in scores_flat if v is not None]
++    stats = dict(groups=len(groups), failed_groups=n_fail,
++                 mean=(sum(vals) / len(vals)) if vals else None,
++                 latency_s=round(time.time() - t0, 1))
++    dump = os.environ.get("NLA_JUDGE_DUMP")
++    if dump and vals:
++        with open(dump, "a") as f:
++            for (key, labeled), res in zip(groups, results):
++                if res is None:
++                    continue
++                f.write(json.dumps(dict(doc_id=key[0], n_raw_tokens=key[1],
++                                        scores={L: res[L] for _, L, _t in labeled})) + "\n")
++    return scores_flat, stats
+diff --git a/miles/ray/placement_group.py b/miles/ray/placement_group.py
+index eb232b1..737d15e 100644
+--- a/miles/ray/placement_group.py
++++ b/miles/ray/placement_group.py
+@@ -1,4 +1,5 @@
+ import logging
++import os
+ import socket
+ 
+ import ray
+@@ -41,10 +42,104 @@ def sort_key(x):
+ def _create_placement_group(num_gpus):
+     """Create a placement group with the specified number of GPUs."""
+     bundles = [{"GPU": 1, "CPU": 1} for _ in range(num_gpus)]
+-    pg = placement_group(bundles, strategy="PACK")
+     num_bundles = len(bundles)
+ 
+-    ray.get(pg.ready())
++    # NLA: bounded placement-group creation. Stock `ray.get(pg.ready())` has no
++    # timeout and hangs forever when Ray cannot satisfy the PACK group, and the
++    # placement_group() call itself can hang in auto_init_ray / GCS connect before
++    # pg.ready() ever runs. Both waits are bounded here: placement_group() runs in a
++    # daemon thread joined with NLA_PG_CREATE_TIMEOUT (a leaked hung thread cannot
++    # block process exit), pg.ready() is waited with NLA_PG_READY_TIMEOUT, and the
++    # pair is retried NLA_PG_READY_MAX_TRIES times before raising. Ray is initialised
++    # explicitly on the MAIN thread first (Ray installs signal handlers there; an
++    # implicit ray.init from a worker thread can wedge in GCS connect), with the CPU
++    # count capped at NLA_RAY_NUM_CPUS (0 = autodetect; a large detected count makes
++    # the raylet prestart that many heavy workers at once) and without the dashboard
++    # (its subprocess modules fail under contention). ray.init itself is retried
++    # NLA_RAY_INIT_RETRIES times with `ray stop --force` between attempts.
++    import threading as _threading
++    from ray.util.placement_group import remove_placement_group as _remove_pg
++    from ray.exceptions import GetTimeoutError as _GetTimeoutError
++    _pg_timeout = float(os.environ.get("NLA_PG_READY_TIMEOUT", "150"))
++    _pg_create_timeout = float(os.environ.get("NLA_PG_CREATE_TIMEOUT", "300"))
++    _pg_max_tries = int(os.environ.get("NLA_PG_READY_MAX_TRIES", "6"))
++
++    if not ray.is_initialized():
++        import time as _time
++        _t0i = _time.time()
++        _ray_cpus = int(os.environ.get("NLA_RAY_NUM_CPUS", "16"))
++        _kw = {"include_dashboard": False}
++        if _ray_cpus > 0:
++            _kw["num_cpus"] = _ray_cpus
++        _tries = int(os.environ.get("NLA_RAY_INIT_RETRIES", "3"))
++        for _att in range(1, _tries + 1):
++            print(f"[PG] main-thread ray.init({_kw}) attempt {_att}/{_tries} ...", flush=True)
++            try:
++                ray.init(**_kw)
++                break
++            except Exception as _e:
++                print(f"[PG] ray.init attempt {_att} FAILED: {type(_e).__name__}: {str(_e)[:150]}", flush=True)
++                if _att == _tries:
++                    raise
++                try:
++                    ray.shutdown()
++                except Exception:
++                    pass
++                import subprocess as _sp
++                _sp.run(["ray", "stop", "--force"], check=False, capture_output=True, timeout=120)
++                _time.sleep(90)
++        print(f"[PG] main-thread ray.init OK in {_time.time() - _t0i:.1f}s", flush=True)
++
++    def _create_pg_bounded(_timeout):
++        """placement_group() in a daemon thread, bounded by join(timeout). Returns the
++        pg, None if it hung past _timeout (thread leaked but daemon, so harmless)."""
++        _box = {}
++        def _work():
++            try:
++                _box["pg"] = placement_group(bundles, strategy="PACK")
++            except Exception as _e:  # noqa: BLE001
++                _box["err"] = _e
++        _t = _threading.Thread(target=_work, daemon=True)
++        _t.start()
++        _t.join(_timeout)
++        if _t.is_alive():
++            return None
++        if "err" in _box:
++            raise _box["err"]
++        return _box.get("pg")
++
++    pg = None
++    for _attempt in range(_pg_max_tries):
++        # (1) bound the CREATION call (the auto_init_ray / GCS-connect hang)
++        pg = _create_pg_bounded(_pg_create_timeout)
++        if pg is None:
++            print(
++                f"WARNING [PG]: placement_group() creation hung >{_pg_create_timeout}s "
++                f"(attempt {_attempt + 1}/{_pg_max_tries}); retrying",
++                flush=True,
++            )
++            continue
++        # (2) bound the READY wait
++        try:
++            ray.get(pg.ready(), timeout=_pg_timeout)
++            break
++        except _GetTimeoutError:
++            print(
++                f"WARNING [PG]: placement group ({num_gpus} GPUs) not ready in "
++                f"{_pg_timeout}s (attempt {_attempt + 1}/{_pg_max_tries}); removing + retrying",
++                flush=True,
++            )
++            try:
++                _remove_pg(pg)
++            except Exception:
++                pass
++            pg = None
++    if pg is None:
++        raise RuntimeError(
++            f"could not create+ready a {num_gpus}-GPU PACK placement group after "
++            f"{_pg_max_tries} attempts (create_timeout={_pg_create_timeout}s, "
++            f"ready_timeout={_pg_timeout}s)"
++        )
+     # use info actor to get the GPU id
+     info_actors = []
+     for i in range(num_bundles):
+@@ -93,8 +188,17 @@ def create_placement_groups(args):
+         num_gpus = args.actor_num_nodes * args.actor_num_gpus_per_node
+         rollout_offset = 0
+         if args.use_critic:
+-            num_gpus += args.critic_num_nodes * args.critic_num_gpus_per_node
+-            critic_offset = args.actor_num_nodes * args.actor_num_gpus_per_node
++            # === NLA: full colocation (env-gated NLA_COLOCATE_CRITIC) ===
++            # NLA_COLOCATE_CRITIC=1 shares the critic across the SAME GPUs as
++            # actor+rollout (critic_offset=0, no extra GPUs). The bundle fractions
++            # fit (actor 0.4 + critic 0.4 + sglang 0.2 = 1.0/bundle). Requires
++            # critic_num_gpus_per_node == actor's. Pair with NLA_COLOCATE_NCCL when
++            # PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True is set.
++            if os.environ.get("NLA_COLOCATE_CRITIC", "0") == "1":
++                critic_offset = 0
++            else:
++                num_gpus += args.critic_num_nodes * args.critic_num_gpus_per_node
++                critic_offset = args.actor_num_nodes * args.actor_num_gpus_per_node
+     else:
+         num_gpus = args.actor_num_nodes * args.actor_num_gpus_per_node + args.rollout_num_gpus
+         rollout_offset = args.actor_num_nodes * args.actor_num_gpus_per_node
+@@ -167,10 +271,27 @@ def create_training_models(args, pgs, rollout_manager):
+ 
+ 
+ def create_rollout_manager(args, pg):
++    # === NLA patch: pin RolloutManager to placement-group bundle-0 ===
++    # nla_generate reads the embedding table that actor-rank-0 dumps in
++    # NLAFSDPActor.update_weights ({save}/_nla_rollout_embed.pt or
++    # NLA_EMBED_DUMP_DIR), so the RolloutManager must share that node. `pg`
++    # here is pgs["rollout"] — a tuple (PlacementGroup, bundle_indices,
++    # gpu_ids). Bundle indices are slices of the SAME underlying PG as the
++    # actor; rollout bundle[0] co-locates with actor bundle[0] under colocate,
++    # and is on the same PG (hence same node set) otherwise.
++    rollout_pg, rollout_bundle_indices, _ = pg
+     rollout_manager = RolloutManager.options(
+-        num_cpus=1,
++        # num_cpus=0: bundle 0 is {GPU:1, CPU:1} — actor reserves both. With
++        # num_cpus=1 Ray can't fit us in the same bundle → deadlock. 0 CPU
++        # doesn't count against reservations; orchestration barely uses CPU.
++        num_cpus=0,
+         num_gpus=0,
++        scheduling_strategy=PlacementGroupSchedulingStrategy(
++            placement_group=rollout_pg,
++            placement_group_bundle_index=rollout_bundle_indices[0],
++        ),
+     ).remote(args, pg)
++    # === end NLA patch ===
+ 
+     # calculate num_rollout from num_epoch
+     num_rollout_per_epoch = None
+diff --git a/miles/ray/rollout.py b/miles/ray/rollout.py
+index 32728d4..973f815 100644
+--- a/miles/ray/rollout.py
++++ b/miles/ray/rollout.py
+@@ -1,7 +1,10 @@
+ import itertools
+ import logging
+ import multiprocessing
++import os
+ import random
++import sys
++import sysconfig
+ import time
+ from pathlib import Path
+ from typing import Any
+@@ -173,6 +176,14 @@ class RolloutManager:
+     def load(self, rollout_id=None):
+         self.data_source.load(rollout_id)
+ 
++    # === NLA patch: thread critic handles to custom rm ===
++    # Ray actor handles serialize cleanly across actors. Stash on args so
++    # args.custom_rm_path functions (called inside sglang_rollout.generate_and_rm
++    # with args as first arg) can reach the critic trainer.
++    def set_critic_handles(self, handles):
++        self.args._nla_critic_handles = handles
++    # === end NLA patch ===
++
+     def offload(self, tags: list[str] | None = None):
+         self.health_monitoring_pause()
+         return ray.get(
+@@ -330,12 +341,44 @@ class RolloutManager:
+             return self.custom_reward_post_process_func(self.args, samples)
+ 
+         raw_rewards = [sample.get_reward_value(self.args) for sample in samples]
++        # NLA: LLM-judge reward channel (miles/ray/nla_judge.py). NLA_JUDGE_BETA=beta
++        # adds beta*(score-5)/4 to the NORMALIZATION INPUT only — the returned
++        # raw_rewards stay the pure reconstruction reward. FAILED rows are never
++        # judged and never adjusted. Fail-open: unscored groups contribute 0.
++        _reward_input = raw_rewards
++        _judge_beta = float(os.environ.get("NLA_JUDGE_BETA", "0"))
++        # Linear beta warm-up. NLA_JUDGE_BETA_WARMUP_ITERS=W (default 0 = off) scales
++        # beta by min(1, rollout_id/(W-1)): iteration 1 (rollout_id 0) gets beta=0,
++        # iteration W (rollout_id W-1) gets the full NLA_JUDGE_BETA, constant
++        # thereafter. Pure function of self.rollout_id => resume-safe. The effective
++        # beta is echoed per iteration; beta==0 iterations skip judge calls entirely
++        # via the gate below.
++        _judge_warmup = int(os.environ.get("NLA_JUDGE_BETA_WARMUP_ITERS", "0"))
++        if _judge_warmup > 0 and _judge_beta > 0:
++            if self.rollout_id >= _judge_warmup - 1:
++                _wfrac = 1.0
++            else:
++                _wfrac = max(0.0, self.rollout_id / max(1, _judge_warmup - 1))
++            _judge_beta *= _wfrac
++            print(f"[NLA-JUDGE] beta-warmup: rollout_id={self.rollout_id} "
++                  f"iter={self.rollout_id + 1} frac={_wfrac:.6f} "
++                  f"effective_beta={_judge_beta:.8f} "
++                  f"(base={os.environ.get('NLA_JUDGE_BETA')}, warmup_iters={_judge_warmup})",
++                  flush=True)
++        if _judge_beta > 0:
++            from miles.ray.nla_judge import judge_scores as _judge_scores
++            _failed = -2.0  # raw reward of a FAILED row (nla.reward.FAILED_EXTRACTION_REWARD)
++            _ok = [abs(r - _failed) > 1e-9 for r in raw_rewards]
++            _scores, _jstats = _judge_scores(samples, self.args.n_samples_per_prompt, _ok)
++            print(f"[NLA-JUDGE] drain: beta={_judge_beta} {_jstats}", flush=True)
++            _reward_input = [r + _judge_beta * (s - 5.0) / 4.0 if s is not None else r
++                             for r, s in zip(raw_rewards, _scores)]
+         if (
+             self.args.advantage_estimator in ["grpo", "gspo", "reinforce_plus_plus_baseline"]
+             and self.args.rewards_normalization
+         ):
+             # group norm
+-            rewards = torch.tensor(raw_rewards, dtype=torch.float)
++            rewards = torch.tensor(_reward_input, dtype=torch.float)
+             if rewards.shape[-1] == self.args.n_samples_per_prompt * self.args.rollout_batch_size:
+                 rewards = rewards.reshape(-1, self.args.n_samples_per_prompt)
+             else:
+@@ -518,7 +561,26 @@ def init_rollout_engines(args, pg, all_rollout_engines):
+             "SGLANG_BATCH_INVARIANT_OPS_ENABLE_MM_FALLBACK_VARIANT": "true",
+             "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION": "false",
+             "SGLANG_ENABLE_STRICT_MEM_CHECK_DURING_IDLE": "false",
++            # Ray runtime_env replaces PATH for SGLang engine actors → their
++            # subprocesses (ldconfig, ptxas, nvcc) fail "not found". This code
++            # itself runs inside a Ray actor, so os.environ["PATH"] reads the
++            # actor's runtime_env not the driver shell — derive the env-specific
++            # paths from the live interpreter instead (portable across conda /
++            # micromamba / venv / py-version). CUDA paths are conventional;
++            # cuda-compat first so a forward-compat libcuda.so wins if present.
++            "PATH": f"{os.path.dirname(sys.executable)}:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/sbin:/sbin:/usr/bin:/bin",
++            "CUDA_HOME": os.environ.get("CUDA_HOME", "/usr/local/cuda"),
++            "LD_LIBRARY_PATH": f"/usr/local/cuda/compat:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:{sys.prefix}/lib",
++            "TRITON_PTXAS_PATH": f"{sysconfig.get_paths()['purelib']}/triton/backends/nvidia/bin/ptxas",
+         }
++        # NLA: disable the admission-ratio decay so input_embeds requests are not
++        # retracted under KV pressure. The retract path restarts an embed request
++        # from scratch (SGLang patch, upstream PR #14110), but logprobs already
++        # streamed to the tokenizer manager in another process would be stale.
++        # factor=1 -> floor=ceiling -> no decay -> conservative admission -> no
++        # retracts. Hardcoded: RolloutManager is a Ray actor, so os.environ here
++        # reads its runtime_env, not the shell's.
++        env_vars["SGLANG_MIN_NEW_TOKEN_RATIO_FACTOR"] = "1"
+ 
+         worker_type = "regular"
+         if args.prefill_num_servers is not None:
+@@ -600,7 +662,10 @@ def _allocate_rollout_engine_addr_and_ports_normal(*, args, num_engines, rollout
+         visited_nodes.add(rank // num_engines_per_node)
+         # TODO: currently when restarting engines, we will set port for all engines on this node starting with this rank.
+         # e.g. for 8 gpus, if we are restarting engine on gpu 3, we will set port for engine 3,4,5,6,7 on this node.
+-        num_engines_on_this_node = num_engines_per_node - (rank % num_engines_per_node)
++        num_engines_on_this_node = min(
++            num_engines_per_node - (rank % num_engines_per_node),
++            num_engines - rank,
++        )
+ 
+         def get_addr_and_ports(engine):
+             # use small ports to prevent ephemeral port between 32768 and 65536.
+@@ -675,6 +740,22 @@ def _start_router(args):
+         from miles.utils.http_utils import run_router
+ 
+         router_args = RouterArgs.from_cli_args(args, use_router_prefix=True)
++
++        # input_embeds workloads (signalled by radix-cache disabled — radix
++        # keys on token IDs and would silently cache-hit across DIFFERENT
++        # injected activations) send ~6-12MB request bodies. Default router
++        # config leaks these into RAM via two paths:
++        if getattr(args, "sglang_disable_radix_cache", False):
++            assert router_args.policy != "cache_aware", (
++                "router policy=cache_aware builds a prefix tree storing every "
++                "request body. With input_embeds (~6-12MB each) this leaks "
++                "~10-50GB/step → OOM. Use --router-policy round_robin."
++            )
++            assert router_args.history_backend != "memory", (
++                "router history_backend=memory stores every request body. With "
++                "input_embeds this leaks unboundedly. Use --router-history-backend none."
++            )
++
+         router_args.host = args.sglang_router_ip
+         router_args.port = args.sglang_router_port
+         router_args.prometheus_port = find_available_port(random.randint(4000, 5000))
+diff --git a/miles/rollout/data_source.py b/miles/rollout/data_source.py
+index 613319d..36aeb20 100644
+--- a/miles/rollout/data_source.py
++++ b/miles/rollout/data_source.py
+@@ -138,7 +138,16 @@ class RolloutDataSource(DataSource):
+ 
+         path = os.path.join(self.args.load, f"rollout/global_dataset_state_dict_{rollout_id}.pt")
+         if not os.path.exists(path):
+-            logger.info(f"Checkpoint {path} does not exist.")
++            # NLA: resuming without the dataset offset = silent multi-epoch.
++            # train.py saves the rollout state before the actor checkpoint, so
++            # when loading a real checkpoint (rollout_id > 0) the state dict
++            # MUST exist.
++            assert rollout_id is None or rollout_id <= 0, (
++                f"Resuming at rollout_id={rollout_id} but {path} missing — "
++                f"would silently restart from offset 0 (multi-epoch). "
++                f"Available: {sorted(os.listdir(os.path.dirname(path)))}"
++            )
++            logger.info(f"Checkpoint {path} does not exist (fresh start).")
+             return
+ 
+         logger.info(f"load metadata from {path}")
+diff --git a/miles/rollout/sglang_rollout.py b/miles/rollout/sglang_rollout.py
+index 0fbb0a5..14f21ed 100644
+--- a/miles/rollout/sglang_rollout.py
++++ b/miles/rollout/sglang_rollout.py
+@@ -363,6 +363,12 @@ async def generate_rollout_async(
+         while state.remaining_batch_size < target_data_size:
+             # get samples from the buffer and submit the generation requests.
+             samples = data_source(args.over_sampling_batch_size)
++            # NLA: wave-start prefix-pool prefetch for the attention-pooling recipe.
++            # Read + pool every unique prefix of the wave BEFORE submitting, so the
++            # per-sample pooled-slot path is a dict hit and the engines stay fed.
++            # No-op unless NLA_ANCHOR_POOL_RL_TRAIN=1 (gate inside).
++            from nla.rollout.nla_generate import maybe_prefetch_prefix_pools
++            await maybe_prefetch_prefix_pools(samples)
+             state.submit_generate_tasks(samples)
+ 
+         # wait for the generation to finish
+@@ -370,6 +376,26 @@ async def generate_rollout_async(
+         for task in done:
+             group: list[Sample] = task.result()
+ 
++            # NLA guard: a swallowed generation halt (e.g. prompt over
++            # rollout-max-context-len -> compute_request_payload returns
++            # (None, TRUNCATED)) yields samples with rollout_log_probs=None
++            # that would crash the trainer deep in cp_utils. Such halts are
++            # deterministic per prompt, so the whole group is affected: DROP
++            # the group loudly and keep collecting.
++            _flat = (group if not (group and isinstance(group[0], list))
++                     else [s for g in group for s in g])
++            _bad = [s for s in _flat if s.rollout_log_probs is None]
++            if _bad:
++                logger.warning(
++                    "[nla-guard] dropping group: %d/%d samples without "
++                    "rollout_log_probs (statuses=%s doc_ids=%s) — generation "
++                    "halted (e.g. over context cap)",
++                    len(_bad), len(_flat),
++                    [str(s.status) for s in _bad[:3]],
++                    [(s.metadata or {}).get("doc_id") for s in _bad[:3]])
++                state.remaining_batch_size -= 1
++                continue
++
+             if do_print:
+                 sample = group[0][0] if isinstance(group[0], list) else group[0]
+                 logger.info(
+@@ -400,6 +426,16 @@ async def generate_rollout_async(
+     # there are still some unfinished requests, abort them
+     aborted_samples = await abort(args, rollout_id)
+ 
++    # NLA guard: batch-assembly invariant — any None-log_prob leak fails HERE
++    # with sample context, not in cp_utils.
++    for _g in data:
++        _fl = (_g if not (_g and isinstance(_g[0], list))
++               else [s for x in _g for s in x])
++        for _s in _fl:
++            assert _s.rollout_log_probs is not None, (
++                f"[nla-guard] sample doc_id={(_s.metadata or {}).get('doc_id')} "
++                f"status={_s.status} response_length={_s.response_length} "
++                f"reached batch assembly with rollout_log_probs=None")
+     assert len(data) == args.rollout_batch_size, f"Got {len(data)} samples, expected {args.rollout_batch_size}"
+     data = sorted(data, key=lambda group: group[0][0].index if isinstance(group[0], list) else group[0].index)
+     all_samples = sorted(
+diff --git a/miles/utils/arguments.py b/miles/utils/arguments.py
+index 202b5a3..0c25cfe 100644
+--- a/miles/utils/arguments.py
++++ b/miles/utils/arguments.py
+@@ -173,6 +173,66 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
+                 default="raw",
+                 help="The method to convert megatron weights to hugging face weights for SGLang.",
+             )
++            parser.add_argument(
++                "--custom-actor-cls-path",
++                type=str,
++                default=None,
++                help=(
++                    "Import path to a custom TrainRayActor subclass, e.g. 'mypackage.MyFSDPActor'. "
++                    "Overrides the --train-backend default class selection in actor_group.py."
++                ),
++            )
++            parser.add_argument(
++                "--force-use-critic",
++                action="store_true",
++                help=(
++                    "Enable critic training group regardless of advantage estimator. "
++                    "Default: use_critic is only True for PPO. Set this for custom critic training "
++                    "(e.g. NLA MSE critic) that doesn't feed GAE."
++                ),
++            )
++            parser.add_argument(
++                "--nla-model-is-critic",
++                action="store_true",
++                help=(
++                    "Load NLACriticModel (truncated transformer + vector value head) instead of "
++                    "AutoModelForCausalLM. Set for standalone critic SFT. In RL with "
++                    "--force-use-critic, the critic group sets this automatically."
++                ),
++            )
++            parser.add_argument(
++                "--nla-sidecar-source",
++                type=str,
++                default=None,
++                help=(
++                    "Explicit path to NLA sidecar (nla_meta.yaml). May be a directory "
++                    "(checkpoint-style, reads {dir}/nla_meta.yaml) or a file (parquet-style, "
++                    "reads {file}.nla_meta.yaml). If not set, uses --hf-checkpoint when it "
++                    "has nla_meta.yaml, else --prompt-data."
++                ),
++            )
++            parser.add_argument(
++                "--nla-injection-scale",
++                type=str,
++                default=None,
++                help=(
++                    "Override the sidecar's injection_scale. The L2-norm activation vectors "
++                    "are scaled to before injection into the actor's embedding — a hyperparameter "
++                    "that affects how the model learns to interpret the injected vector. "
++                    "Accepts: a float (e.g. '150') or 'sqrt_d_model'. Actor training needs a value: "
++                    "if unset, the sidecar's extraction.injection_scale is used and must be present. "
++                    "Different from mse_scale which is just numerical stability for the loss."
++                ),
++            )
++            parser.add_argument(
++                "--nla-ref-on-gpu",
++                action="store_true",
++                help=(
++                    "Keep the KL ref model on GPU instead of CPUOffload. Skips the "
++                    "per-step actor<->ref CPU swap at the cost of the FSDP-sharded ref "
++                    "weights in VRAM. Safe when actor+ref fit in GPU memory."
++                ),
++            )
+             parser.add_argument(
+                 "--custom-model-provider-path",
+                 type=str,
+@@ -322,7 +382,8 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
+             parser.add_argument(
+                 "--rollout-seed",
+                 type=int,
+-                default=42,
++                default=None,  # NLA: None -> inherit --seed (one seed sets training AND
++                               # rollout sampling; explicit --rollout-seed still overrides)
+                 help=(
+                     "The seed for the random number generator during rollout. "
+                     "This is used to shuffle the prompts and also for the random sampling of the prompts."
+@@ -571,6 +632,37 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
+                 ),
+             )
+ 
++            # === NLA patch: expose --finetune as CLI flag ===
++            # FSDP SFT->RL path: need --load (DCP weights) WITHOUT resuming
++            # optimizer/rollout_id. Megatron's parse_args already defines this
++            # (miles_validate_args layers the NLA --finetune semantics on top);
++            # FSDP has no upstream definition, so add here. Skip if already in
++            # parser to avoid argparse conflict on the Megatron path.
++            if "--finetune" not in parser._option_string_actions:
++                parser.add_argument(
++                    "--finetune",
++                    action="store_true",
++                    help=(
++                        "Load model weights (and the saved Adam state, unless --nla-no-load-optim) from --load "
++                        "but reset rollout_id to 0, the RNG and the LR schedule. Use for a new training phase "
++                        "(e.g. RL after SFT)."
++                    ),
++                )
++            # --nla-no-load-optim: weights only, fresh optimizer. Sets args.no_load_optim, the
++            # attribute fsdp_utils/checkpoint.py:load() already honours (Megatron's own
++            # --no-load-optim writes the same attribute). The recipes pass it with --finetune at
++            # an RL fresh start so the run never inherits the warm start's Adam state.
++            parser.add_argument(
++                "--nla-no-load-optim",
++                dest="no_load_optim",
++                action="store_true",
++                help=(
++                    "Do not load the optimizer (Adam) state from --load: the weights are loaded and "
++                    "the optimizer starts fresh. Pass with --finetune at a fresh RL start; never on a resume."
++                ),
++            )
++            # === end NLA patch ===
++
+             # batch sizes
+             parser.add_argument(
+                 "--rollout-batch-size",
+@@ -747,6 +839,12 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
+ 
+             parser.add_argument("--num-critic-only-steps", type=int, default=0, help="Number of critic only steps")
+             parser.add_argument("--critic-load", type=str, default=None, help="The checkpoint for critic model.")
++            # === NLA patch: separate HF arch from DCP weights for critic ===
++            # --critic-load must be an HF dir (config.json). If Adam state lives
++            # in a DCP save, pass that root here. nla/train_actor.py routes it to
++            # args.load → checkpoint.py loads model+optim, --finetune skips lr_sched.
++            parser.add_argument("--critic-load-dcp", type=str, default=None)
++            # === end NLA patch ===
+             parser.add_argument("--critic-save", type=str, default=None, help="The checkpoint for critic model.")
+             parser.add_argument("--critic-lr", type=float, default=None, help="The lr for critic model")
+             parser.add_argument(
+@@ -1527,6 +1625,8 @@ def parse_args(add_custom_arguments=None):
+ 
+         assert args.context_parallel_size == 1, "Context parallelism is not supported for FSDP backend."
+ 
++    if getattr(args, "rollout_seed", None) is None:
++        args.rollout_seed = args.seed  # NLA: a single --seed drives rollout sampling too
+     miles_validate_args(args)
+ 
+     if backend == "megatron":
+@@ -1629,6 +1729,24 @@ def miles_validate_args(args):
+             or not os.path.exists(args.load)
+             or not os.path.exists(os.path.join(args.load, "latest_checkpointed_iteration.txt"))
+         ):
++            # NLA (silent-load guardrail): upstream silently overwrites args.load
++            # with args.ref_load here when the tracker file is missing — with no
++            # log line. Combined with FSDP checkpoint.load()'s silent skip if
++            # ref_load ALSO lacks a tracker, the model would stay at
++            # --hf-checkpoint init (the base model) with no error at all. Warn
++            # loudly so it is caught before launch.
++            if args.load is not None:
++                logger.warning(
++                    f"[miles_validate_args] --load={args.load!r} exists={os.path.exists(args.load)} "
++                    f"but is missing latest_checkpointed_iteration.txt. "
++                    f"SILENTLY OVERRIDING args.load = args.ref_load = {args.ref_load!r}. "
++                    f"If --ref-load ALSO lacks the tracker file, FSDP checkpoint.load() "
++                    f"will skip silently and the model will stay as --hf-checkpoint init "
++                    f"(typically the base model, NOT your trained weights). To fix: "
++                    f"either point --load at the PARENT directory containing iter_N/ "
++                    f"subdirs with a latest_checkpointed_iteration.txt tracker, or pass "
++                    f"--ckpt-step N explicitly."
++                )
+             args.no_load_optim = True
+             args.no_load_rng = True
+             args.finetune = True
+@@ -1636,12 +1754,27 @@ def miles_validate_args(args):
+             if args.ref_ckpt_step is not None:
+                 args.ckpt_step = args.ref_ckpt_step
+             args.start_rollout_id = 0
++        elif args.finetune:
++            # === NLA patch: --finetune with valid DCP --load ===
++            # Load model weights + Adam state from DCP (weights only with
++            # --nla-no-load-optim), reset rollout_id + lr schedule. checkpoint.py
++            # skips lr_scheduler under --finetune so args.lr (RL's lower lr) takes effect.
++            args.no_load_rng = True
++            args.start_rollout_id = 0
++            # === end NLA patch ===
+ 
+     if args.eval_interval is not None:
+         assert args.eval_datasets, "Evaluation datasets must be configured when eval_interval is set."
+ 
+     if args.save_interval is not None:
+         assert args.save is not None, "'--save' is required when save_interval is set."
++    elif args.save is not None:
++        # misc.py:should_run_periodic_action returns False before the final-step check
++        # when interval is None — no checkpoint is ever written, including the last.
++        logger.warning(
++            "--save is set but --save-interval is None — NO checkpoints will be written, "
++            "including the final step. Set --save-interval or unset --save."
++        )
+ 
+     # Parse LoRA target modules
+     if args.lora_rank > 0:
+@@ -1707,7 +1840,7 @@ def miles_validate_args(args):
+         )
+         args.debug_train_only = True
+ 
+-    args.use_critic = args.advantage_estimator == "ppo"
++    args.use_critic = args.advantage_estimator == "ppo" or args.force_use_critic
+     if args.critic_num_gpus_per_node is None:
+         args.critic_num_gpus_per_node = args.actor_num_gpus_per_node
+     if args.critic_num_nodes is None:
+diff --git a/miles/utils/ppo_utils.py b/miles/utils/ppo_utils.py
+index 5df3ba9..74bb1c6 100644
+--- a/miles/utils/ppo_utils.py
++++ b/miles/utils/ppo_utils.py
+@@ -150,7 +150,11 @@ def compute_policy_loss(
+ 
+ 
+ def compute_log_probs(logits: torch.Tensor, tokens: torch.Tensor, process_group: dist.ProcessGroup | None):
+-    # TODO: when megatron is not installed, fall back to naive implementation
++    # No vocab parallelism (FSDP / tp_size=1) — plain cross-entropy.
++    # logits: [N, V], tokens: [N] → log_prob = -CE (per-token, reduction=none).
++    if process_group is None or dist.get_world_size(process_group) == 1:
++        return -torch.nn.functional.cross_entropy(logits.float(), tokens, reduction="none")
++
+     from megatron.core.fusions.fused_cross_entropy import fused_vocab_parallel_cross_entropy
+ 
+     # convert to [seq_len, batch_size, vocab_size] as expected by fused_vocab_parallel_cross_entropy
+diff --git a/miles/utils/tensorboard_utils.py b/miles/utils/tensorboard_utils.py
+index c7ae9f2..a2a9771 100644
+--- a/miles/utils/tensorboard_utils.py
++++ b/miles/utils/tensorboard_utils.py
+@@ -3,11 +3,9 @@ import logging
+ import os
+ from miles.utils.misc import SingletonMeta
+ 
+-try:
+-    from torch.utils.tensorboard import SummaryWriter
+-except ImportError:
+-    SummaryWriter = None
+-
++# NLA: the `torch.utils.tensorboard` import is lazy (inside _initialize below). It pulls in
++# the full `tensorboard` package, a heavy import that is only needed when a TB writer is
++# actually created (--use-tensorboard).
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -42,6 +40,7 @@ class _TensorboardAdapter(metaclass=SingletonMeta):
+         tensorboard_dir = os.environ.get("TENSORBOARD_DIR", f"tensorboard_log/{tb_project_name}/{tb_experiment_name}")
+         os.makedirs(tensorboard_dir, exist_ok=True)
+         logger.info(f"Saving tensorboard log to {tensorboard_dir}.")
++        from torch.utils.tensorboard import SummaryWriter  # lazy — see module-top note
+         self._writer = SummaryWriter(tensorboard_dir)
+ 
+     def log(self, data, step):
+diff --git a/miles/utils/tracking_utils.py b/miles/utils/tracking_utils.py
+index b9ab271..9733561 100644
+--- a/miles/utils/tracking_utils.py
++++ b/miles/utils/tracking_utils.py
+@@ -1,10 +1,13 @@
+-import wandb
+ from miles.utils.tensorboard_utils import _TensorboardAdapter
+ 
+-from . import wandb_utils
++# NLA: `wandb` and `wandb_utils` are imported lazily (only when args.use_wandb); the heavy
++# `wandb` package is only needed when tracking is enabled.
+ 
+ 
+ def init_tracking(args, primary: bool = True, **kwargs):
++    if not getattr(args, "use_wandb", False):
++        return
++    from . import wandb_utils  # lazy
+     if primary:
+         wandb_utils.init_wandb_primary(args, **kwargs)
+     else:
+@@ -14,6 +17,7 @@ def init_tracking(args, primary: bool = True, **kwargs):
+ # TODO further refactor, e.g. put TensorBoard init to the "init" part
+ def log(args, metrics, step_key: str):
+     if args.use_wandb:
++        import wandb  # lazy
+         wandb.log(metrics)
+ 
+     if args.use_tensorboard:
+diff --git a/train.py b/train.py
+index bd22ba5..070a46b 100644
+--- a/train.py
++++ b/train.py
+@@ -21,6 +21,20 @@ def train(args):
+     # create the actor and critic models
+     actor_model, critic_model = create_training_models(args, pgs, rollout_manager)
+ 
++    # === NLA patch: give RolloutManager a handle to the critic trainer ===
++    # nla.reward.nla_rm uses this to call critic_fwd on the idle critic GPUs
++    # during generation — live weights, no duplicate model, no checkpoint staleness.
++    if args.loss_type == "policy_loss":
++        assert args.use_critic, (
++            "NLA RL trains AV and AR simultaneously (the AR IS the reward "
++            "model). use_critic resolved False — pass --force-use-critic. A "
++            "frozen AR would give stale rewards the AV would game. See "
++            "configs/rl.sh."
++        )
++    if args.use_critic:
++        ray.get(rollout_manager.set_critic_handles.remote(critic_model._actor_handlers))
++    # === end NLA patch ===
++
+     if args.offload_rollout:
+         ray.get(rollout_manager.onload_weights.remote())
+ 
+@@ -45,10 +59,16 @@ def train(args):
+                     actor_model.offload()
+             else:
+                 actor_model.offload()
+-        else:
++        elif rollout_id % 50 == 0:
++            # Clear memory every 50 steps; every step is slow and unnecessary.
+             actor_model.clear_memory()
+ 
+     def save(rollout_id):
++        # NLA: rollout_manager.save comes first so rollout/global_dataset_state_dict_<N>.pt
++        # exists for every checkpoint at iteration N (data_source.load asserts it on
++        # resume; without it a resume would restart from offset 0).
++        if args.rollout_global_dataset:
++            ray.get(rollout_manager.save.remote(rollout_id))
+         if (not args.use_critic) or (rollout_id >= args.num_critic_only_steps):
+             actor_model.save_model(
+                 rollout_id,
+@@ -59,11 +79,24 @@ def train(args):
+                 rollout_id,
+                 force_sync=rollout_id == args.num_rollout - 1,
+             )
+-        if args.rollout_global_dataset:
+-            ray.get(rollout_manager.save.remote(rollout_id))
+ 
+     # train loop.
+     # note that for async training, one can change the position of the sync operation(ray.get).
++    # === NLA: critic update after the actor, overlapped with the next rollout ===
++    # The critic train step is launched after the actor's (with the critic FSDP-sharded on
++    # the same GPUs as actor+rollout, a concurrent launch would contend with the actor's
++    # ref/old-logprob no-grad forwards on the two FSDP groups' per-microbatch all-gathers)
++    # and finishes DURING the next rollout's generation instead of behind a barrier. The
++    # reward critic_fwd calls serialize behind the in-flight critic train on the critic Ray
++    # actor, so generate(t+1) returns only after critic(t) is done -> the same reward-critic
++    # version as a barrier (on-policy, no extra staleness); only the critic tail is hidden
++    # behind the weight sync + generation. The critic must stay resident while training.
++    if args.offload_train:
++        raise RuntimeError("the critic update overlaps the next rollout and must stay resident: "
++                           "--offload-train is not supported; pass --no-offload-train.")
++
++    _pending_critic = None
++
+     for rollout_id in range(args.start_rollout_id, args.num_rollout):
+         if args.eval_interval is not None and rollout_id == 0 and not args.skip_eval_before_train:
+             ray.get(rollout_manager.eval.remote(rollout_id))
+@@ -79,26 +112,35 @@ def train(args):
+             ray.get(rollout_manager.offload.remote(tags=offload_tags))
+ 
+         if args.use_critic:
+-            critic_train_handle = critic_model.async_train(rollout_id, rollout_data_ref)
++            if _pending_critic is not None:
++                # overlap: prev step's critic update ran during this generate; reap it (it's done,
++                # since this step's reward critic_fwd serialized behind it on the critic actor).
++                ray.get(_pending_critic); _pending_critic = None
++            # actor first, then the critic, which overlaps the weight sync + generate(t+1)
+             if rollout_id >= args.num_critic_only_steps:
+                 ray.get(actor_model.async_train(rollout_id, rollout_data_ref))
+-            ray.get(critic_train_handle)
++            _pending_critic = critic_model.async_train(rollout_id, rollout_data_ref)
+         else:
+             ray.get(actor_model.async_train(rollout_id, rollout_data_ref))
+ 
+-        if should_run_periodic_action(rollout_id, args.save_interval, num_rollout_per_epoch, args.num_rollout):
+-            save(rollout_id)
+-
+         offload_train()
+         if args.offload_rollout:
+             ray.get(rollout_manager.onload_weights.remote())
++        # Sync weights before saving; both use the post-train state. NLAFSDPActor.update_weights
++        # also dumps the fresh embedding table for nla_generate (NLA_EMBED_DUMP_DIR).
+         actor_model.update_weights()
++        if should_run_periodic_action(rollout_id, args.save_interval, num_rollout_per_epoch, args.num_rollout):
++            if _pending_critic is not None:
++                ray.get(_pending_critic); _pending_critic = None   # critic must finish before save_model
++            save(rollout_id)
+         if args.offload_rollout:
+             ray.get(rollout_manager.onload_kv.remote())
+ 
+         if should_run_periodic_action(rollout_id, args.eval_interval, num_rollout_per_epoch):
+             ray.get(rollout_manager.eval.remote(rollout_id))
+ 
++    if _pending_critic is not None:
++        ray.get(_pending_critic); _pending_critic = None
+     ray.get(rollout_manager.dispose.remote())
+ 
+ 

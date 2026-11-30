@@ -1,0 +1,65 @@
+{
+ "definition": "Steering score per run: mean over 57 concepts of the on-topic rate at alpha = 1.0 (layer-12 injection, all 48 FineWeb-Edu carriers, 3 reads), at iteration 100 and at the run's warm-start checkpoint (anchor_cell).",
+ "runs": {
+  "baseline_s1": {
+   "100": 0.739942,
+   "anchor": 0.409357,
+   "anchor_cell": "sft_baseline_966"
+  },
+  "baseline_s2": {
+   "100": 0.733065,
+   "anchor": 0.409357,
+   "anchor_cell": "sft_baseline_966"
+  },
+  "baseline_s3": {
+   "100": 0.755239,
+   "anchor": 0.409357,
+   "anchor_cell": "sft_baseline_966"
+  },
+  "multilayer_s1": {
+   "100": 0.778387,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "multilayer_s2": {
+   "100": 0.756794,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "multilayer_s3": {
+   "100": 0.735746,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "multiscale_s1": {
+   "100": 0.786306,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "multiscale_s2": {
+   "100": 0.788499,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "multiscale_s3": {
+   "100": 0.815033,
+   "anchor": 0.415692,
+   "anchor_cell": "sft_multilayer_952"
+  },
+  "attnpool_s1": {
+   "100": 0.933967,
+   "anchor": 0.615619,
+   "anchor_cell": "sft_attnpool_952"
+  },
+  "attnpool_s2": {
+   "100": 0.893884,
+   "anchor": 0.615619,
+   "anchor_cell": "sft_attnpool_952"
+  },
+  "attnpool_s3": {
+   "100": 0.898118,
+   "anchor": 0.615619,
+   "anchor_cell": "sft_attnpool_952"
+  }
+ }
+}

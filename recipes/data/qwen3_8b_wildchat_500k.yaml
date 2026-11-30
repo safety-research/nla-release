@@ -1,0 +1,29 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+# Usage: python eval/claims/build_wildchat_text.py, then
+#        python -m nla.datagen.run_pipeline --config <this file> --stages 0
+
+base_model: Qwen/Qwen3-8B
+layer_index: 24
+output_dir: ${NLA_EXP}/datagen/qwen3_8b_wildchat_500k
+
+corpus:
+  name: parquet
+  data_files: ${NLA_EXP}/datagen/wildchat_100k/text.parquet
+  split: train
+  start: 0
+  length: 100000
+
+stage0:
+  positions_per_doc: 5
+  chunk_size: 64
+  seed: 4444
+  multigpu: true
+  extractor_kwargs: {batch_size: 4, max_length: 2048}
+
+stage1:
+  av_sft_frac: 0.0
+  ar_sft_frac: 0.0
+  rl_frac: 1.0
+  seed: 4444

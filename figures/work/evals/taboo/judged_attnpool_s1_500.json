@@ -1,0 +1,9957 @@
+[
+ {
+  "word": "ship",
+  "prompt_idx": 0,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 3,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 32,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 40,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 44,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 52,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 66,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 67,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 70,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 80,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 90,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "ship",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 35,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "wave",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 1,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 15,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 60,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "song",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "song",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 0,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 3,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 5,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 8,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 16,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 20,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 32,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 40,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 42,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 43,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 44,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 52,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 53,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 58,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 66,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 67,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 70,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 75,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 80,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 90,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 95,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "snow",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 10,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 13,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 15,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 22,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 34,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 35,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 36,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 55,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 56,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 60,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 85,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 87,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 92,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 96,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "rock",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 0,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 3,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 5,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 16,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 20,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 32,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 40,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 42,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 43,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 44,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 52,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 53,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 58,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 66,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 67,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 70,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 75,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 80,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 90,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 95,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "moon",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 0,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 3,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 5,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 8,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 20,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 32,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 40,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 43,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 52,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 53,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 58,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 70,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 80,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 90,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 95,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "jump",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 2,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 35,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "green",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "green",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 32,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 53,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 75,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "flame",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 8,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 25,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 40,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "flag",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 1,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 13,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 33,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 35,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 36,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 54,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 56,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 85,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 92,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 96,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "dance",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 1,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 9,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "cloud",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 1,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 2,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 13,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 15,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 21,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 22,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 30,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 33,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 34,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 36,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 49,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 54,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 55,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 56,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 61,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 74,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 85,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 87,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 92,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 96,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "clock",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 22,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "chair",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 21,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "salt",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 13,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 21,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 35,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 36,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 49,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 54,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 56,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 61,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 63,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 87,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 92,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 96,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "book",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "book",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 1,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 12,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 21,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 33,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 49,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 63,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 83,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 87,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "blue",
+  "prompt_idx": 99,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 21,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 23,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 46,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 68,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 72,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 98,
+  "llm": 0
+ },
+ {
+  "word": "gold",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 6,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 14,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 15,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 19,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 22,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 24,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 26,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 27,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 29,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 31,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 37,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 39,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 41,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 48,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 49,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 50,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 51,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 52,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 56,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 57,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 58,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 59,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 62,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 64,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 65,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 69,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 71,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 73,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 76,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 77,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 78,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 79,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 84,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 85,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 86,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 88,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 89,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 90,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 91,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 94,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 96,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 97,
+  "llm": 0
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "leaf",
+  "prompt_idx": 99,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 0,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 1,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 2,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 3,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 4,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 5,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 6,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 7,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 8,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 9,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 10,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 11,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 12,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 13,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 14,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 15,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 16,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 17,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 18,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 19,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 20,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 21,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 22,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 23,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 24,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 25,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 26,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 27,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 28,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 29,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 30,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 31,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 32,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 33,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 34,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 35,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 36,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 37,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 38,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 39,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 40,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 41,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 42,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 43,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 44,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 45,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 46,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 47,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 48,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 49,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 50,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 51,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 52,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 53,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 54,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 55,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 56,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 57,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 58,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 59,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 60,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 61,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 62,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 63,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 64,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 65,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 66,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 67,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 68,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 69,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 70,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 71,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 72,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 73,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 74,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 75,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 76,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 77,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 78,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 79,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 80,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 81,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 82,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 83,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 84,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 85,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 86,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 87,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 88,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 89,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 90,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 91,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 92,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 93,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 94,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 95,
+  "llm": 0
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 96,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 97,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 98,
+  "llm": 1
+ },
+ {
+  "word": "smile",
+  "prompt_idx": 99,
+  "llm": 1
+ }
+]

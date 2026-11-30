@@ -1,0 +1,38 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+# Usage: python -m nla.datagen.run_pipeline --config <this file>
+
+base_model: Qwen/Qwen3-8B
+layer_index: 24
+output_dir: ${NLA_EXP}/datagen/qwen3_8b_fineweb_100k
+
+corpus:
+  name: HuggingFaceFW/fineweb
+  config: sample-10BT
+  revision: 9bb295ddab0e05d785b879661af7260fed5140fc
+  split: train
+  start: 0
+  length: 100000
+
+stage0:
+  positions_per_doc: 5
+  chunk_size: 256
+  seed: 42
+  multigpu: true
+  extractor_kwargs: {batch_size: 16, max_length: 4096}
+
+stage1:
+  av_sft_frac: 0.50
+  ar_sft_frac: 0.50
+  rl_frac: 0.00
+  seed: 42
+
+stage2:
+  provider_kwargs:
+    model: claude-sonnet-4-6
+    max_tokens: 300
+    temperature: 1.0
+    sub_batch_size: 20000
+    poll_interval: 30.0
+  chunk_size: 1_000_000

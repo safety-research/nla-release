@@ -1,0 +1,135 @@
+Modifications of SGLang (https://github.com/sgl-project/sglang) at the commit in UPSTREAM_PIN.
+SGLang is Copyright 2023-2024 SGLang Team, licensed under the Apache License, Version 2.0;
+see LICENSE and NOTICE in this directory.
+Modifications Copyright 2026 Anthropic PBC.
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/python/sglang/srt/entrypoints/http_server.py b/python/sglang/srt/entrypoints/http_server.py
+index 88705cc..8270f38 100644
+--- a/python/sglang/srt/entrypoints/http_server.py
++++ b/python/sglang/srt/entrypoints/http_server.py
+@@ -612,9 +612,29 @@ async def set_internal_state(obj: SetInternalStateReq, request: Request):
+ 
+ 
+ # fastapi implicitly converts json in the request to obj (dataclass)
++# === NLA: fields whitelist for manual GenerateReqInput construction ===
++# Router injects extra keys (e.g. 'model'); dataclass kwargs are strict.
++_GEN_REQ_FIELDS = {f.name for f in dataclasses.fields(GenerateReqInput)}
++
+ @app.api_route("/generate", methods=["POST", "PUT"])
+-async def generate_request(obj: GenerateReqInput, request: Request):
++async def generate_request(request: Request):
+     """Handle a generate request."""
++    # === NLA: parse with orjson; FastAPI validation is too slow for input_embeds ===
++    data = orjson.loads(await request.body())
++    # === NLA: bf16-base64 input_embeds (roughly 4x smaller on the wire) ===
++    # Client sends bf16 bytes (viewed as int16; numpy has no bf16) b64-encoded
++    # + shape; reinterpret here and keep the ndarray (io_struct.py accepts it,
++    # see its hunk). schedule_batch casts to bf16 anyway, so bf16 transport is
++    # bit-exact end-to-end.
++    if "input_embeds_b64_bf16" in data:
++        import base64, numpy as np, torch
++        raw = base64.b64decode(data.pop("input_embeds_b64_bf16"))
++        shape = data.pop("input_embeds_shape")
++        i16 = np.frombuffer(raw, dtype=np.int16).reshape(shape).copy()
++        data["input_embeds"] = (
++            torch.from_numpy(i16).view(torch.bfloat16).float().numpy()  # NLA: keep ndarray, no list round-trip
++        )
++    obj = GenerateReqInput(**{k: v for k, v in data.items() if k in _GEN_REQ_FIELDS})
+     if obj.stream:
+ 
+         async def stream_results() -> AsyncIterator[bytes]:
+diff --git a/python/sglang/srt/managers/io_struct.py b/python/sglang/srt/managers/io_struct.py
+index 879e1bf..e38b50d 100644
+--- a/python/sglang/srt/managers/io_struct.py
++++ b/python/sglang/srt/managers/io_struct.py
+@@ -325,7 +325,7 @@ class GenerateReqInput(BaseReq, APIServingTimingMixin):
+                 self.batch_size = len(self.input_ids)
+             self.input_embeds = None
+         else:
+-            if isinstance(self.input_embeds[0][0], float):
++            if not hasattr(self.input_embeds[0][0], "__len__"):  # NLA: accept ndarray / np scalar (no list round-trip)
+                 self.is_single = True
+                 self.batch_size = 1
+             else:
+diff --git a/python/sglang/srt/managers/schedule_batch.py b/python/sglang/srt/managers/schedule_batch.py
+index 468d8fb..80ecb45 100644
+--- a/python/sglang/srt/managers/schedule_batch.py
++++ b/python/sglang/srt/managers/schedule_batch.py
+@@ -1089,6 +1089,21 @@ class Req:
+         self.kv_committed_freed = False
+         self.kv_overallocated_freed = False
+ 
++        # Upstream PR #14110: input_embeds reqs can't mix original embeddings
++        # with output token IDs on re-prefill. Keeping output_ids -> scheduler
++        # allocates len(embeds)+len(output_ids) KV slots but model only fills
++        # len(embeds) -> shape mismatch. Discard progress, restart from zero.
++        if self.input_embeds is not None:
++            self.output_ids = []
++            if self.return_logprob:
++                self.output_token_logprobs_val = []
++                self.output_token_logprobs_idx = []
++                self.output_top_logprobs_val = []
++                self.output_top_logprobs_idx = []
++                self.output_token_ids_logprobs_val = []
++                self.output_token_ids_logprobs_idx = []
++            self.hidden_states = []
++
+     def offload_kv_cache(self, req_to_token_pool, token_to_kv_pool_allocator):
+         token_indices = req_to_token_pool.req_to_token[
+             self.req_pool_idx, : self.seqlen - 1
+@@ -1478,8 +1493,14 @@ class ScheduleBatch(ScheduleBatchDisaggregationDecodeMixin):
+ 
+             # If input_embeds are available, store them
+             if req.input_embeds is not None:
+-                # If req.input_embeds is already a list, append its content directly
+-                input_embeds.extend(req.input_embeds)  # Use extend to avoid nesting
++                # === NLA: append ndarray (from tokenizer_manager), concat later ===
++                # Slice to match chunked-prefill truncation of fill_ids.
++                # pre_len = len(prefix_indices) = rows consumed in prior chunks.
++                # req.extend_input_len = this chunk budget (adder-truncated).
++                # Non-chunked: pre_len=0, extend_input_len=len(embeds) -> full slice.
++                input_embeds.append(
++                    req.input_embeds[pre_len : pre_len + req.extend_input_len]
++                )
+ 
+             multimodal_inputs.append(req.multimodal_inputs)
+ 
+@@ -1554,8 +1575,11 @@ class ScheduleBatch(ScheduleBatchDisaggregationDecodeMixin):
+         self.req_pool_indices = req_pool_indices_tensor
+         self.orig_seq_lens = orig_seq_lens_tensor
+         self.out_cache_loc = out_cache_loc
++        import numpy as np
+         self.input_embeds = (
+-            torch.tensor(input_embeds).to(self.device, non_blocking=True)
++            torch.from_numpy(
++                np.concatenate([np.asarray(e, dtype=np.float32) for e in input_embeds])
++            ).to(self.device, dtype=torch.bfloat16, non_blocking=True)
+             if input_embeds
+             else None
+         )
+@@ -1853,6 +1877,8 @@ class ScheduleBatch(ScheduleBatchDisaggregationDecodeMixin):
+ 
+     def prepare_for_decode(self):
+         self.forward_mode = ForwardMode.DECODE
++        # === NLA: clear stale embeds before decode ===
++        self.input_embeds = None
+         bs = len(self.reqs)
+ 
+         if self.is_spec_v2:
+diff --git a/python/sglang/srt/managers/tokenizer_manager.py b/python/sglang/srt/managers/tokenizer_manager.py
+index f4fc29e..aef637c 100644
+--- a/python/sglang/srt/managers/tokenizer_manager.py
++++ b/python/sglang/srt/managers/tokenizer_manager.py
+@@ -661,7 +661,10 @@ class TokenizerManager(TokenizerCommunicatorMixin, TokenizerManagerMultiItemMixi
+                     "Please add `--disable-radix-cache` when you launch the server "
+                     "if you want to use input_embeds as inputs."
+                 )
+-            input_embeds = obj.input_embeds
++            # === NLA: numpy conversion before pickle ===
++            # Convert to ndarray before the IPC pickle.
++            import numpy as np
++            input_embeds = np.asarray(obj.input_embeds, dtype=np.float32)
+             input_ids = obj.input_ids
+         elif obj.input_ids is not None:
+             input_ids = obj.input_ids

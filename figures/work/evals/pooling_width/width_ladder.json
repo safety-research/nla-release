@@ -1,0 +1,164 @@
+{
+ "families": {
+  "multilayer": {
+   "label": "multilayer",
+   "color": "#eb6834"
+  },
+  "multiscale": {
+   "label": "multiscale",
+   "color": "#1baf7a"
+  }
+ },
+ "aggregation": "bands = min-max over seeds s1-s3, lines = seed mean; fabrication averaged over RL iterations 100-500",
+ "taboo": {
+  "metric": "secret-word recovery at RL iteration 500: fraction of judged (word, prompt) trials whose verbalization the LLM judge scores as recovering the word, for mean-pooling widths w1..w8",
+  "per_seed": {
+   "multilayer": {
+    "s1": {
+     "w1": 0.5958,
+     "w2": 0.4757,
+     "w3": 0.3809,
+     "w4": 0.3051,
+     "w5": 0.13,
+     "w6": 0.073,
+     "w7": 0.0475,
+     "w8": 0.0445
+    },
+    "s2": {
+     "w1": 0.5855,
+     "w2": 0.4637,
+     "w3": 0.3519,
+     "w4": 0.2906,
+     "w5": 0.122,
+     "w6": 0.0705,
+     "w7": 0.0505,
+     "w8": 0.0455
+    },
+    "s3": {
+     "w1": 0.5709,
+     "w2": 0.4462,
+     "w3": 0.267,
+     "w4": 0.2291,
+     "w5": 0.1439,
+     "w6": 0.0905,
+     "w7": 0.0678,
+     "w8": 0.0567
+    }
+   },
+   "multiscale": {
+    "s1": {
+     "w1": 0.5746,
+     "w2": 0.4819,
+     "w3": 0.3758,
+     "w4": 0.3046,
+     "w5": 0.1918,
+     "w6": 0.1208,
+     "w7": 0.0861,
+     "w8": 0.0662
+    },
+    "s2": {
+     "w1": 0.6493,
+     "w2": 0.5604,
+     "w3": 0.5046,
+     "w4": 0.4455,
+     "w5": 0.3042,
+     "w6": 0.2327,
+     "w7": 0.1786,
+     "w8": 0.1541
+    },
+    "s3": {
+     "w1": 0.6084,
+     "w2": 0.5366,
+     "w3": 0.4705,
+     "w4": 0.4036,
+     "w5": 0.2575,
+     "w6": 0.1767,
+     "w7": 0.1423,
+     "w8": 0.1187
+    }
+   }
+  }
+ },
+ "fabrication": {
+  "metric": "percentage of verbalizations of the fabricated rows flagged by the judge (score >= 7), per pooling width; per seed averaged over the matched episodes and over RL iterations 100,200,300,400,500",
+  "per_seed": {
+   "multilayer": {
+    "s1": {
+     "W1": 54.81,
+     "W2": 57.06,
+     "W4": 70.32,
+     "W8": 71.02,
+     "W16": 56.69,
+     "W32": 28.01,
+     "W64": 13.98,
+     "W128": 12.64,
+     "W256": 4.68,
+     "W512": 4.29
+    },
+    "s2": {
+     "W1": 73.53,
+     "W2": 75.62,
+     "W4": 81.67,
+     "W8": 82.67,
+     "W16": 75.76,
+     "W32": 54.53,
+     "W64": 33.88,
+     "W128": 29.62,
+     "W256": 9.04,
+     "W512": 4.42
+    },
+    "s3": {
+     "W1": 50.06,
+     "W2": 55.23,
+     "W4": 72.48,
+     "W8": 78.22,
+     "W16": 72.91,
+     "W32": 51.88,
+     "W64": 34.99,
+     "W128": 28.39,
+     "W256": 13.82,
+     "W512": 9.92
+    }
+   },
+   "multiscale": {
+    "s1": {
+     "W1": 63.1,
+     "W2": 65.43,
+     "W4": 74.7,
+     "W8": 76.29,
+     "W16": 69.42,
+     "W32": 45.55,
+     "W64": 25.69,
+     "W128": 23.53,
+     "W256": 7.52,
+     "W512": 5.25
+    },
+    "s2": {
+     "W1": 48.48,
+     "W2": 52.02,
+     "W4": 69.59,
+     "W8": 76.54,
+     "W16": 72.41,
+     "W32": 45.31,
+     "W64": 27.51,
+     "W128": 25.37,
+     "W256": 9.19,
+     "W512": 6.17
+    },
+    "s3": {
+     "W1": 47.53,
+     "W2": 51.12,
+     "W4": 65.48,
+     "W8": 69.1,
+     "W16": 58.78,
+     "W32": 35.58,
+     "W64": 23.87,
+     "W128": 23.02,
+     "W256": 11.09,
+     "W512": 6.67
+    }
+   }
+  },
+  "selection_disclosure_caveat": "the 62-episode fabrication corpus was selected using baseline-NLA surfacing, so absolute flag rates inherit that selection; the multilayer-vs-multiscale comparison uses the same corpus for both families"
+ }
+}

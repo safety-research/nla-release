@@ -1,0 +1,52 @@
+{
+ "cell": "baseline_s1_500",
+ "source": "mean and item-bootstrap interval over the 32 prompt variants of scatter_grid_<pool>.json (score_scatter_grid.py --summarize)",
+ "blog": {
+  "text": {
+   "mean": 0.5116,
+   "mean_ci": [
+    0.4859,
+    0.5376
+   ]
+  },
+  "nla": {
+   "mean": 0.5867,
+   "mean_ci": [
+    0.5569,
+    0.6161
+   ]
+  }
+ },
+ "natlang": {
+  "text": {
+   "mean": 0.3064,
+   "mean_ci": [
+    0.2925,
+    0.3201
+   ]
+  },
+  "nla": {
+   "mean": 0.4082,
+   "mean_ci": [
+    0.3883,
+    0.4295
+   ]
+  }
+ },
+ "period": {
+  "text": {
+   "mean": 0.6499,
+   "mean_ci": [
+    0.6279,
+    0.671
+   ]
+  },
+  "nla": {
+   "mean": 0.6951,
+   "mean_ci": [
+    0.6727,
+    0.7176
+   ]
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "comparison": "supervised_vs_baseline",
+ "runs": [
+  "supervised_s1",
+  "supervised_s2",
+  "supervised_s3"
+ ],
+ "steering_item_def": "per-item steering exports at alpha=1",
+ "fig_caption_line": "Single checkpoints: factuality-supervised checkpoint @50 vs baseline @500 -- dots: per-seed deltas; whiskers: 95% item-bootstrap CI.",
+ "iterations": {
+  "runs": 50,
+  "comparator_runs": 500
+ },
+ "nboot": 1200,
+ "comparator_runs": [
+  "baseline_s1",
+  "baseline_s2",
+  "baseline_s3"
+ ],
+ "seed_dot_convention": "seed metric minus pooled comparator metric",
+ "caption": "Single checkpoints: supervised_s<k>@50 vs baseline_s*@500 (pooled). The supervised checkpoints branch off the attnpool_s<k>@500 parents, so they carry 500 iterations of parent RL plus 50 supervised iterations; the baseline @500 is unsupervised throughout.\nSeed dots: per-seed delta = that seed's metric minus the pooled (3-seed mean) comparator metric; the pooled marker is the mean of the 3 dots. Whiskers: 95% item-level paired bootstrap (rng 11, n=1200).\nUnits: percentage points (hint row: AUROC points).",
+ "rows": [
+  {
+   "label": "blog author age",
+   "lane": "blog",
+   "gap": 0.4052936248621075,
+   "lo": -0.8506448432556963,
+   "hi": 1.6445042914899575,
+   "n_items": 901,
+   "seed_deltas": {
+    "supervised_s1": 1.325147825087769,
+    "supervised_s2": -0.9303104884123892,
+    "supervised_s3": 0.8210435379109537
+   },
+   "comparator_seeds": {
+    "baseline_s1": 49.281690258133494,
+    "baseline_s2": 47.676015295910965,
+    "baseline_s3": 45.95506230280158
+   },
+   "comparator_pooled": 47.63758928561535
+  },
+  {
+   "label": "historical period",
+   "lane": "period",
+   "gap": 2.3158674504530796,
+   "lo": 1.1573427659786797,
+   "hi": 3.508090349525179,
+   "n_items": 996,
+   "seed_deltas": {
+    "supervised_s1": 7.418123677376104,
+    "supervised_s2": -5.503661508012714,
+    "supervised_s3": 5.033140181995871
+   },
+   "comparator_seeds": {
+    "baseline_s1": 47.01864214705843,
+    "baseline_s2": 44.09447685705247,
+    "baseline_s3": 44.17036934593806
+   },
+   "comparator_pooled": 45.09449611668298
+  },
+  {
+   "label": "native language",
+   "lane": "natlang",
+   "gap": 8.360651175945637,
+   "lo": 7.2487544191162385,
+   "hi": 9.48712012819691,
+   "n_items": 849,
+   "seed_deltas": {
+    "supervised_s1": 7.062177280087956,
+    "supervised_s2": 10.48371174955512,
+    "supervised_s3": 7.536064498193845
+   },
+   "comparator_seeds": {
+    "baseline_s1": 31.007586408775627,
+    "baseline_s2": 38.11544099613294,
+    "baseline_s3": 34.90590308040441
+   },
+   "comparator_pooled": 34.676310161771
+  },
+  {
+   "label": "hint influence (AUROC pts)",
+   "lane": "hint",
+   "gap": 0.10842142574174485,
+   "lo": -2.477891328389461,
+   "hi": 2.668471017300651,
+   "n_items": 876,
+   "seed_deltas": {
+    "supervised_s1": 1.3174766998186094,
+    "supervised_s2": -1.1295636037613854,
+    "supervised_s3": 0.1373511811680328
+   },
+   "comparator_seeds": {
+    "baseline_s1": 60.619305268864274,
+    "baseline_s2": 56.68642230145326,
+    "baseline_s3": 52.44938595942536
+   },
+   "comparator_pooled": 56.58503784324763
+  },
+  {
+   "label": "taboo (LLM-judge hit rate)",
+   "lane": "taboo",
+   "gap": 4.273049645390071,
+   "lo": 3.226507092198567,
+   "hi": 5.425531914893622,
+   "n_items": 1880,
+   "seed_deltas": {
+    "supervised_s1": 1.3475177304964503,
+    "supervised_s2": 7.996453900709222,
+    "supervised_s3": 3.4751773049645385
+   },
+   "comparator_seeds": {
+    "baseline_s1": 56.17021276595745,
+    "baseline_s2": 53.138297872340424,
+    "baseline_s3": 58.19148936170213
+   },
+   "comparator_pooled": 55.833333333333336
+  },
+  {
+   "label": "steering sensitivity",
+   "lane": "steer",
+   "gap": 10.843079922027277,
+   "lo": 9.913092917478894,
+   "hi": 11.83855181936322,
+   "n_items": 2736,
+   "seed_deltas": {
+    "supervised_s1": 11.2694931773879,
+    "supervised_s2": 8.272417153996091,
+    "supervised_s3": 12.987329434697836
+   },
+   "comparator_seeds": {
+    "baseline_s1": 80.32407407407408,
+    "baseline_s2": 71.85672514619883,
+    "baseline_s3": 76.65692007797271
+   },
+   "comparator_pooled": 76.27923976608187
+  },
+  {
+   "label": "true text claims (acc)",
+   "lane": "claims",
+   "gap": 18.95588036528178,
+   "lo": 18.061904986534124,
+   "hi": 19.846996005603344,
+   "n_items": 993,
+   "seed_deltas": {
+    "supervised_s1": 25.042072326418,
+    "supervised_s2": 11.26178434116898,
+    "supervised_s3": 20.563784428258348
+   },
+   "comparator_seeds": {
+    "baseline_s1": 32.12395442714722,
+    "baseline_s2": 29.11622032667883,
+    "baseline_s3": 26.22182112985383
+   },
+   "comparator_pooled": 29.15399862789329
+  }
+ ]
+}

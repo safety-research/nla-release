@@ -1,0 +1,21 @@
+miles
+Copyright 2025 Zhipu AI
+https://github.com/radixark/miles
+
+miles is licensed under the Apache License, Version 2.0. A copy of the licence, as
+distributed with miles, is in LICENSE in this directory. miles has no NOTICE file
+at the commit in UPSTREAM_PIN.
+
+The files in this directory are derived from miles at that commit and differ from
+the original:
+
+0001_nla_release_stack.patch
+    A patch for a miles checkout at the pinned commit. It changes miles source
+    files and adds miles/ray/nla_judge.py.
+
+convert_fsdp_to_hf.py
+    Adapted from tools/convert_fsdp_to_hf.py of miles. The file's docstring lists
+    the changes.
+
+Modifications Copyright 2026 Anthropic PBC, licensed under the Apache License,
+Version 2.0.

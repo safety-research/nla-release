@@ -1,0 +1,45 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nla"
+version = "0.1.0"
+description = "Natural Language Autoencoders: train models to read and write residual-stream activations as text (paper release)"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "transformers",
+    "safetensors",
+    "accelerate",           # device_map="auto" in nla.datagen.extractors.HFExtractor
+    "httpx",
+    "orjson",
+    "pyyaml",
+    "numpy",
+    "pyarrow",
+    "datasets",
+    "anthropic",
+    "tqdm",
+    "huggingface_hub",
+    "typing_extensions",
+    "requests",
+]
+# miles, SGLang and flash-attn are installed separately (see README.md).
+
+[project.optional-dependencies]
+eval = [
+    "pandas",
+    "peft",
+]
+
+[tool.setuptools]
+py-modules = ["nla_inference"]
+
+[tool.setuptools.packages.find]
+include = ["nla*"]
+
+[tool.setuptools.package-data]
+nla = ["datagen/*.sh"]

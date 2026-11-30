@@ -1,0 +1,35 @@
+Evaluating and Improving Natural Language Autoencoders: code and data release
+Copyright 2026 Anthropic PBC
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE). It
+also contains code derived from, and data taken from, the third-party works listed
+below. Each remains under its own licence.
+
+Code
+----
+
+third_party/miles/0001_nla_release_stack.patch
+third_party/miles/convert_fsdp_to_hf.py
+    Modifications of miles (https://github.com/radixark/miles), at the commit in
+    third_party/miles/UPSTREAM_PIN. The patch changes miles source files and adds
+    miles/ray/nla_judge.py; convert_fsdp_to_hf.py is adapted from miles'
+    tools/convert_fsdp_to_hf.py. miles is licensed under the Apache License,
+    Version 2.0. Copyright 2025 Zhipu AI. See third_party/miles/LICENSE and
+    third_party/miles/NOTICE.
+
+third_party/sglang/nla_sglang_release.patch
+    Modifications of SGLang (https://github.com/sgl-project/sglang), at the commit
+    in third_party/sglang/UPSTREAM_PIN. SGLang is licensed under the Apache License,
+    Version 2.0. Copyright 2023-2024 SGLang Team. See third_party/sglang/LICENSE
+    and third_party/sglang/NOTICE.
+
+Data
+----
+
+figures/work/evals/claims/
+    Claim labels for NLA verbalizations of documents from FineWeb
+    (HuggingFaceFW/fineweb, https://huggingface.co/datasets/HuggingFaceFW/fineweb)
+    and WildChat (allenai/WildChat-1M,
+    https://huggingface.co/datasets/allenai/WildChat-1M), keyed by document id; no
+    document text is included. Both datasets are made available under the Open Data
+    Commons Attribution License (ODC-By) v1.0.

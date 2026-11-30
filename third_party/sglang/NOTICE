@@ -1,0 +1,17 @@
+SGLang
+Copyright 2023-2024 SGLang Team
+https://github.com/sgl-project/sglang
+
+SGLang is licensed under the Apache License, Version 2.0. A copy of the licence, as
+distributed with SGLang, is in LICENSE in this directory. SGLang has no NOTICE file
+at the commit in UPSTREAM_PIN.
+
+The file in this directory is derived from SGLang at that commit and differs from
+the original:
+
+nla_sglang_release.patch
+    A patch for an SGLang checkout at the pinned commit. It changes SGLang source
+    files under python/sglang/srt/.
+
+Modifications Copyright 2026 Anthropic PBC, licensed under the Apache License,
+Version 2.0.

@@ -1,0 +1,30 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+# Usage: python -m nla.datagen.run_pipeline --config <this file>
+# The corpus slice [100100, 200100) must stay disjoint from the warm-start slice [0, 100000).
+
+base_model: Qwen/Qwen3-8B
+layer_index: 24
+output_dir: ${NLA_EXP}/datagen/qwen3_8b_rl_500k
+
+corpus:
+  name: HuggingFaceFW/fineweb
+  config: sample-10BT
+  revision: 9bb295ddab0e05d785b879661af7260fed5140fc
+  split: train
+  start: 100100
+  length: 100000
+
+stage0:
+  positions_per_doc: 5
+  chunk_size: 256
+  seed: 4343
+  multigpu: true
+  extractor_kwargs: {batch_size: 16, max_length: 4096}
+
+stage1:
+  av_sft_frac: 0.0
+  ar_sft_frac: 0.0
+  rl_frac: 1.0
+  seed: 4343
